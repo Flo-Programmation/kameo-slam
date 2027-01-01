@@ -8,11 +8,11 @@ Appli en ligne : https://kameo-slam.vercel.app/
 
     npm install
     npm start        ouvre ensuite http://localhost:8000
-    npm test         vérifie les 146 leçons, la liste hors ligne et les animations
+    npm test         vérifie les 244 leçons, la liste hors ligne et les animations
 
 ## Contenu
 
-146 leçons, 7 thèmes, 30 unités, 87 mots de glossaire. Chaque leçon : cours, quiz, défi, source officielle.
+244 leçons, 9 thèmes, 45 unités, 130 mots de glossaire. Chaque leçon : cours, quiz, défi, source officielle.
 
 Modes : révision espacée, sprint de 60 secondes, examen blanc sur 20, bac à sable SQL et JavaScript, cartes mémo, quêtes et trophées.
 

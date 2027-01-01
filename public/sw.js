@@ -1,6 +1,6 @@
 // Hors ligne : réseau d'abord, copie locale en secours.
 // Change VERSION quand la liste des fichiers change.
-const VERSION = 'kameo-v9';
+const VERSION = 'kameo-v10';
 const FICHIERS = [
   './',
   'css/base.css',
@@ -35,6 +35,8 @@ const FICHIERS = [
   'js/defis/paires.js',
   'js/defis/regles.js',
   'js/defis/trous.js',
+  'js/donnees/approfondir/cejm.js',
+  'js/donnees/approfondir/cge.js',
   'js/donnees/approfondir/cyber.js',
   'js/donnees/approfondir/frontend.js',
   'js/donnees/approfondir/java.js',
@@ -43,6 +45,8 @@ const FICHIERS = [
   'js/donnees/approfondir/sql.js',
   'js/donnees/approfondir/support.js',
   'js/donnees/boites/bases.js',
+  'js/donnees/boites/cejm.js',
+  'js/donnees/boites/cge.js',
   'js/donnees/boites/cyber.js',
   'js/donnees/boites/frontend.js',
   'js/donnees/boites/java.js',
@@ -50,6 +54,8 @@ const FICHIERS = [
   'js/donnees/boites/php.js',
   'js/donnees/boites/sql.js',
   'js/donnees/boites/support.js',
+  'js/donnees/cejm.js',
+  'js/donnees/cge.js',
   'js/donnees/cyber.js',
   'js/donnees/frontend.js',
   'js/donnees/glossaire.js',

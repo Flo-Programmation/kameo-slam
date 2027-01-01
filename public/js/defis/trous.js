@@ -14,8 +14,8 @@ export const reponses = texte => [...texte.matchAll(TROU)].map(m => m[1]);
 export function trous(theme, d, { lecon, quitter, reussi }) {
   let erreurs = 0, actif = 0, n = 0;
   const attendu = reponses(d.texte), pieces = melange([...attendu, ...d.pieges]), mis = Array(attendu.length).fill(null);
-  const morceaux = d.texte.split(TROU).map((t, i) => i % 2 ? `<button class="trou" data-t="${n++}" aria-label="Trou ${n}"></button>` : colorer(t)).join('');
-  poserDefi(theme, lecon, 'Complète le code', `<div class="terminal"><label>${esc(d.lang)}</label><pre class="atrous">${morceaux}</pre></div><div class="pieces" id="pieces">${pieces.map((p, i) => `<button class="piece mono" data-p="${i}">${esc(p)}</button>`).join('')}</div>`, '<button class="btn" id="run" disabled>Vérifier</button>', 'code');
+  const morceaux = d.texte.split(TROU).map((t, i) => i % 2 ? `<button class="trou" data-t="${n++}" aria-label="Trou ${n}"></button>` : colorer(t, theme.texte)).join('');
+  poserDefi(theme, lecon, theme.texte ? 'Complète le texte' : 'Complète le code', `<div class="terminal"><label>${esc(d.lang)}</label><pre class="atrous${theme.texte ? ' prose' : ''}">${morceaux}</pre></div><div class="pieces" id="pieces">${pieces.map((p, i) => `<button class="piece${theme.texte ? '' : ' mono'}" data-p="${i}">${esc(p)}</button>`).join('')}</div>`, '<button class="btn" id="run" disabled>Vérifier</button>', 'code');
   clic('#quit', quitter);
   const cases = $$('.trou', app), boutons = $$('.piece', app);
 
@@ -45,7 +45,7 @@ export function trous(theme, d, { lecon, quitter, reussi }) {
     cases.forEach(c => { c.disabled = true; });
     boutons.forEach(b => { b.disabled = true; });
     confettis(40);
-    verdict(true, esc(d.why || 'Code complet.'));
+    verdict(true, esc(d.why || 'Tout est juste.'));
     boutonContinuer(() => reussi(gainApres(erreurs)));
   });
 }

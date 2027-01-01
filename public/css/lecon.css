@@ -101,6 +101,8 @@ details.memo { border: 2px solid var(--line); border-radius: 16px; padding: 0 16
 /* boîte à outils du cours, du rappel et de la fiche */
 .boite-outils { background: #fff; border: 2px solid color-mix(in srgb, var(--c) 30%, #fff); border-radius: 20px; padding: 16px; }
 .boite-outils h2 { color: var(--c); font-size: 17px; margin: 0; }
+/* CEJM et CGE : des phrases, pas du code */
+pre.prose, .outils.prose dt, .rappel .plies.prose summary { font-family: inherit; } pre.prose { white-space: pre-wrap; overflow-wrap: break-word; font-size: 15px; line-height: 1.6; } .atrous.prose { line-height: 2.5; }
 .outils { margin: 0; display: flex; flex-direction: column; gap: 16px; }
 .outils > div + div { border-top: 2px solid var(--line); padding-top: 16px; }
 .outils dt { font: 700 15px/1.5 var(--m); overflow-wrap: anywhere; }

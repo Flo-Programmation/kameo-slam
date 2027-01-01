@@ -7,6 +7,7 @@ const PEAUX = {
   home: ['#A99BFF', '#6C55E0', '#33257F'], cyber: ['#FF8595', '#E03A5C', '#8C1440'], sql: ['#A99BFF', '#6C55E0', '#33257F'],
   web: ['#FFC46B', '#E8871E', '#8A4A05'], php: ['#48E0C4', '#1FA6A6', '#0D5C75'], java: ['#E9A77B', '#B8602F', '#6B2E12'],
   kt: ['#E59BFF', '#A247D6', '#57197F'], it: ['#7CB8EA', '#2F7FB5', '#12425F'],
+  cejm: ['#8ADBA6', '#2E8B57', '#14512F'], cge: ['#F6A0C6', '#C2467F', '#701D45'],
 };
 const OR = '#FFC857', NUIT = '#1D1450';
 let uid = 0;

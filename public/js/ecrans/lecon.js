@@ -12,7 +12,7 @@ import { defi } from '../defis/index.js';
 import { quiz } from './quiz.js';
 
 const quitter = () => { son('passe'); aller('parcours'); };
-const SOURCE_THEME = { cyber: 'anssi', sql: 'mysql', web: 'mdn', php: 'php', java: 'java', kt: 'kotlin', it: 'rncp' };
+const SOURCE_THEME = { cyber: 'anssi', sql: 'mysql', web: 'mdn', php: 'php', java: 'java', kt: 'kotlin', it: 'rncp', cejm: 'cejm', cge: 'boCge' };
 
 function avancer(lecon, etape) {
   if (etat.done[lecon.id]) return;
@@ -34,8 +34,8 @@ function cours(theme, l) {
   for (let i = 0; i < l.o.length; i += PAR_BLOC) boites.push(l.o.slice(i, i + PAR_BLOC));
   const idees = l.c.map((p, i) => `<div class="bloc idee"><span class="numero" style="background:${theme.couleur}">${i + 1}</span><p>${esc(p)}</p></div>`);
   const exemples = [
-    `<div class="bloc"><pre class="exemple" style="--c:${theme.couleur}">${colorer(l.x)}</pre></div>`,
-    ...boites.map((b, i) => `<div class="bloc boite-outils" style="--c:${theme.couleur}"><h2>Boîte à outils${boites.length > 1 ? ` ${i + 1} / ${boites.length}` : ''}</h2>${i ? '' : '<p class="note">Tout ce qui sert au quiz et au défi est ici.</p>'}${outils(b)}</div>`),
+    `<div class="bloc"><pre class="exemple${theme.texte ? ' prose' : ''}" style="--c:${theme.couleur}">${colorer(l.x, theme.texte)}</pre></div>`,
+    ...boites.map((b, i) => `<div class="bloc boite-outils" style="--c:${theme.couleur}"><h2>Boîte à outils${boites.length > 1 ? ` ${i + 1} / ${boites.length}` : ''}</h2>${i ? '' : '<p class="note">Tout ce qui sert au quiz et au défi est ici.</p>'}${outils(b, theme.texte)}</div>`),
   ];
   const reflexe = `<div class="bloc reflexe">${bulleKameo(theme.id, `<b>Réflexe de pro :</b> ${esc(l.r)}`, 'lit')}<a class="source" href="${url}" target="_blank" rel="noopener">${ICONES.lien} ${esc(nom)}</a></div>`;
   peindre(cadre({ avance: 4, corps: volets(`<small class="surtitre" style="color:${theme.couleur}">Cours rapide</small><h1>${esc(l.t)}</h1>${idees.join('')}${reflexe}`, exemples.join(''), 'etude'), pied: '<button class="btn" id="go">Continuer</button>' }));

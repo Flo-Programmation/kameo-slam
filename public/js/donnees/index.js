@@ -6,6 +6,8 @@ import php from './php.js';
 import java from './java.js';
 import kotlin from './kotlin.js';
 import support from './support.js';
+import cejm from './cejm.js';
+import cge from './cge.js';
 import boiteCyber from './boites/cyber.js';
 import boiteSql from './boites/sql.js';
 import boiteFrontend from './boites/frontend.js';
@@ -13,6 +15,8 @@ import boitePhp from './boites/php.js';
 import boiteJava from './boites/java.js';
 import boiteKotlin from './boites/kotlin.js';
 import boiteSupport from './boites/support.js';
+import boiteCejm from './boites/cejm.js';
+import boiteCge from './boites/cge.js';
 import cyberPlus from './approfondir/cyber.js';
 import sqlPlus from './approfondir/sql.js';
 import frontendPlus from './approfondir/frontend.js';
@@ -20,6 +24,8 @@ import phpPlus from './approfondir/php.js';
 import javaPlus from './approfondir/java.js';
 import kotlinPlus from './approfondir/kotlin.js';
 import supportPlus from './approfondir/support.js';
+import cejmPlus from './approfondir/cejm.js';
+import cgePlus from './approfondir/cge.js';
 
 // Une ponctuation ne part jamais seule à la ligne : espace insécable avant : ; ? ! » et après «.
 export const typo = s => typeof s === 'string' ? s.replace(/ ([:;?!»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0') : s;
@@ -50,5 +56,7 @@ export const THEMES = [
   theme(java, [['Les bases de Java', 4]], javaPlus, boiteJava),
   theme(kotlin, [['Premiers pas', 2]], kotlinPlus, boiteKotlin),
   theme(support, [['Le métier au quotidien', 5]], supportPlus, boiteSupport),
+  theme(cejm, [['La méthode', 3]], cejmPlus, boiteCejm),
+  theme(cge, [['Réussir l\'épreuve', 9]], cgePlus, boiteCge),
 ];
 export const LECONS = THEMES.flatMap(t => t.lecons.map(lecon => ({ lecon, theme: t })));
