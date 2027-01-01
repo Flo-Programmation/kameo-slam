@@ -49,8 +49,8 @@ addEventListener('pointerdown', () => { if (etat.ambiance) ambiance(true); }, { 
   clearTimeout(window.secours);
   ecran.classList.add('plein');
   if (!calme()) {
-    await attente(260);
-    const r = ecran.querySelector('.eye').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    await attente(450);
+    const r = ecran.querySelector('.s-d').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
     await auPlus(ecran.animate([{ clipPath: `circle(150vmax at ${x}px ${y}px)` }, { clipPath: `circle(46px at ${x}px ${y}px)`, offset: .72 }, { clipPath: `circle(0 at ${x}px ${y}px)` }], { duration: 720, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' }), 1200);
   }
   ecran.remove();
