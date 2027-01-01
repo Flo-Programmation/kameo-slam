@@ -88,7 +88,7 @@ export function editeur(theme, d, { lecon, quitter, reussi }) {
       ${d.k === 'js' ? `<div class="attendu"><h2>Ta fonction doit donner</h2><div class="tests mono">${d.tests.map(([x, v]) => `<div>${esc(x)} → ${esc(JSON.stringify(v))}</div>`).join('')}</div></div>` : ''}
       ${d.k === 'sql' ? '<div class="attendu" id="apercu"><p class="note">Chargement des tables...</p></div>' : ''}
       ${d.k === 'code' ? '<div class="attendu"><h2>À écrire dans ton code <span id="compte"></span></h2><ul class="liste" id="liste"></ul></div>' : ''}
-      <div class="terminal"><label for="code">${esc(langage)}</label><textarea id="code" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off">${esc(etat.brouillon?.id === lecon.id ? etat.brouillon.code : d.start)}</textarea>
+      <div class="terminal"><label for="code">${esc(langage)}</label><textarea id="code" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off">${esc(etat.brouillon?.id === lecon.id && etat.brouillon.enonce === d.e ? etat.brouillon.code : d.start)}</textarea>
       <div class="touches">${TOUCHES.map(k => `<button data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div></div>
       ${d.k === 'code' ? '<p class="note">Ici le code est relu par des règles, il n\'est pas exécuté.</p>' : ''}
       <div id="sortie"></div><div id="indices"></div>`,
@@ -98,7 +98,7 @@ export function editeur(theme, d, { lecon, quitter, reussi }) {
   const zone = $('#code');
   $$('[data-k]', app).forEach(b => { b.onclick = () => { zone.setRangeText(b.dataset.k, zone.selectionStart, zone.selectionEnd, 'end'); zone.focus(); son('frappe'); }; });
   brancherEditeur(zone);
-  zone.addEventListener('input', () => { effacerVerdict(); etat.brouillon = { id: lecon.id, code: zone.value }; sauver(); });
+  zone.addEventListener('input', () => { effacerVerdict(); etat.brouillon = { id: lecon.id, enonce: d.e, code: zone.value }; sauver(); });
   brancherRappel();
   if (d.k === 'sql') montrerTables(d);
   if (d.k === 'code') suivrePoints(d, zone);
