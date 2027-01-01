@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr" data-pwa="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6C55E0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}</style>
+<title>Kaméo SLAM</title>
+<meta name="claude:search" content="Kaméo est une application d'entraînement au programme BTS SIO SLAM : cours courts, quiz, défis de code et de SQL, cas clients. XP, niveaux, série de jours et mascotte caméléon animée, dans un style violet proche des applications d'apprentissage en parcours.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;900&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@800&display=swap">
+<style>
+/* une colonne de jeu, barre d'XP collée en haut, violet nuit */
+:root{color-scheme:light;--bg:#F8F6FF;--card:#fff;--ink:#1B1F3B;--soft:#4A4F6A;--line:#E8E3FA;--main:#6C55E0;--deep:#4C38B0;--gold:#FFC857;--goldd:#D19A2E;--ok:#12805C;--okd:#0B5A40;--okbg:#E4F5EE;--ko:#B4232A;--kobg:#FDECEC;--f:Nunito,system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace}
+body{background:var(--bg);color:var(--ink);font:700 16px/1.5 var(--f)}
+*{box-sizing:border-box}
+#app{max-width:560px;margin:0 auto;padding-block:0 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;display:flex;flex-direction:column;gap:6px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row>*{min-width:0}.grow{flex:1}
+h1,h2{margin:0;line-height:1.2;text-wrap:balance;font-weight:900}h1{font-size:26px}h2{font-size:20px}p{margin:0}
+.bar{height:14px;background:var(--line);border-radius:9px;overflow:hidden;flex:1}.bar i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .8s cubic-bezier(.3,1.5,.5,1)}
+button{font:900 16px var(--f);color:var(--ink);cursor:pointer;min-height:48px;border-radius:16px;border:3px solid var(--line);background:var(--card);padding:10px 14px;box-shadow:0 5px 0 var(--line);transition:transform .08s,box-shadow .08s}
+button:active:not(:disabled){transform:translateY(5px);box-shadow:none}button:disabled{cursor:default;opacity:.6}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{background:var(--main);border-color:var(--main);color:#fff;box-shadow:0 5px 0 var(--deep);width:100%}
+.btn.ok{background:var(--ok);border-color:var(--ok);box-shadow:0 5px 0 var(--okd)}
+.small{min-height:44px;font-size:14px;padding:6px 12px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.theme{flex-direction:row;align-items:center;text-align:left;display:flex;gap:14px;width:100%}
+.badge{width:52px;height:52px;flex:none;border-radius:16px;color:#fff;display:grid;place-items:center;font-size:13px}
+pre{margin:0;overflow-x:auto;background:#1D1450;color:#EDE9FF;border-radius:16px;padding:14px;font:500 13px/1.7 var(--m)}
+textarea{width:100%;min-height:190px;border:2px solid #CFC6F2;border-radius:16px;padding:12px;font:500 14px/1.7 var(--m);color:var(--ink);background:var(--card);resize:vertical}
+.tip{background:#FFF3DC;border-radius:16px;padding:12px 14px}.good{background:var(--okbg);border-radius:16px;padding:12px 14px}.bad{background:var(--kobg);border-radius:16px;padding:12px 14px}
+.opt{width:100%;text-align:left}.opt[aria-pressed=true]{border-color:var(--main);background:#F3F0FF}.opt.right{border-color:var(--ok);background:var(--okbg);opacity:1}.opt.wrong{border-color:var(--ko);background:var(--kobg);opacity:1}
+.mono{font:500 12px/1.6 var(--m);overflow-wrap:anywhere}
+#quit,#back{align-self:flex-start;margin-top:10px}
+.path{display:flex;flex-direction:column;align-items:center;gap:18px;padding-block:8px}
+.node{width:80px;height:74px;border-radius:50%;padding:0;font-size:22px;display:grid;place-items:center;border:0;background:#E2DDF3;box-shadow:0 8px 0 #C8C0E6;color:var(--soft)}
+.node.done{background:var(--ok);box-shadow:0 8px 0 var(--okd);color:#fff}.node.next{background:var(--gold);box-shadow:0 8px 0 var(--goldd);color:var(--ink);animation:pulse 1.6s ease-in-out infinite}
+.step{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:14px;max-width:230px}
+@keyframes pulse{50%{scale:1.09}}
+.kbox{perspective:600px;display:flex;justify-content:center}
+.kameo{width:240px;max-width:80%;transform-style:preserve-3d;transition:transform .2s;overflow:visible;cursor:pointer}
+.kameo.mini{width:120px;flex:none}
+.kameo .body{animation:breathe 3.2s ease-in-out infinite;transform-origin:140px 178px}
+.kameo .tail{animation:wag 2.6s ease-in-out infinite;transform-origin:82px 140px}
+.kameo .lid{transform:scaleY(0);transform-origin:192px 42px;animation:blink 4.5s infinite}
+.kameo .tongue{transform:scaleX(0);transform-origin:236px 110px}
+.kameo.happy{animation:hop .9s cubic-bezier(.3,1.4,.5,1)}.kameo.happy .tongue{animation:lick .5s .25s}
+.kameo.sad{animation:shake .6s}.kameo.sad .lid{animation:none;transform:scaleY(.45)}
+.kameo.party{animation:spin 1.4s cubic-bezier(.3,1,.4,1),hop .9s 1.4s 3}.kameo.party .tongue{animation:lick .5s 1.5s 3}
+@keyframes breathe{50%{transform:scale(1.03,.965)}}
+@keyframes wag{50%{transform:rotate(-9deg)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+@keyframes lick{40%,60%{transform:scaleX(1)}}
+@keyframes hop{30%{translate:0 -34px;scale:.95 1.08}60%{translate:0 0;scale:1.1 .9}}
+@keyframes shake{20%,60%{translate:-14px 0;rotate:-5deg}40%,80%{translate:14px 0;rotate:5deg}}
+@keyframes spin{from{transform:rotateY(0) scale(.4)}to{transform:rotateY(720deg) scale(1)}}
+.who{width:190px;max-width:60%;align-self:center;animation:float 3s ease-in-out infinite}.who.sad{animation:shake .6s}
+@keyframes float{50%{translate:0 -7px}}
+.bubble{position:relative;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px;min-height:76px}
+.pop{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{scale:.85;opacity:.3}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+#toast{position:fixed;left:50%;translate:-50% 0;bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;border-radius:14px;padding:10px 18px;z-index:21}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="app"></div>
+<div id="toast" role="status" hidden></div>
+<script src="data1.js"></script>
+<script src="data2.js"></script>
+<script src="data3.js"></script>
+<script src="data4.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -20 260 260">
+<defs>
+<linearGradient id="c" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#A99BFF"/><stop offset=".55" stop-color="#6C55E0"/><stop offset="1" stop-color="#33257F"/></linearGradient>
+<linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F0FF"/><stop offset="1" stop-color="#CFC6FF"/></linearGradient>
+<radialGradient id="o" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#C3B8FF"/><stop offset="1" stop-color="#4C38B0"/></radialGradient>
+</defs>
+<path d="M8 188C70 176 160 196 252 172" fill="none" stroke="#7A4A32" stroke-width="13" stroke-linecap="round"/>
+<path d="M30 185q-8-28 -28-30q2 28 28 30zM228 178q6 30 30 28q-4-28-30-28z" fill="#5BA55B"/>
+<path d="M82 138C42 132 18 162 34 194C50 222 98 214 94 188C91 170 64 168 62 186C61 196 74 200 78 192" fill="none" stroke="url(#c)" stroke-width="15" stroke-linecap="round"/>
+<path d="M66 150C62 92 108 62 148 74C166 40 196 20 208 30C206 46 210 56 224 66C244 80 254 100 240 112C224 126 200 122 188 130C178 160 150 178 116 176C90 176 70 168 66 150Z" fill="url(#c)"/>
+<path d="M92 160C112 176 158 170 180 134C166 146 120 152 92 160Z" fill="url(#v)"/>
+<path d="M188 112q22 8 50-4" fill="none" stroke="#1D1450" stroke-width="4" stroke-linecap="round"/>
+<path d="M70 118l-9-9 13-1-6-13 14 4 0-14 12 9 7-13 7 12 11-9 3 13" fill="#FFC857"/>
+<g fill="#FFC857"><circle cx="104" cy="112" r="7"/><circle cx="126" cy="132" r="10"/><circle cx="98" cy="142" r="5"/><circle cx="150" cy="106" r="5"/></g>
+<g fill="#E6E0FF" opacity=".7"><circle cx="138" cy="90" r="4"/><circle cx="88" cy="128" r="3"/><circle cx="156" cy="136" r="4"/></g>
+<circle cx="192" cy="72" r="30" fill="url(#o)" stroke="#33257F" stroke-width="3"/>
+<circle cx="192" cy="72" r="19" fill="#fff"/>
+<circle cx="197" cy="73" r="11" fill="#0B2233"/>
+<circle cx="201" cy="68" r="4" fill="#fff"/>
+<circle cx="232" cy="92" r="3" fill="#1D1450"/>
+<path d="M112 164q-6 18 -16 22M112 186l-12 6M112 180l2 12M164 156q2 18 14 24M178 180l-8 11M178 180l10 9" fill="none" stroke="#4C38B0" stroke-width="10" stroke-linecap="round"/>
+</svg>
