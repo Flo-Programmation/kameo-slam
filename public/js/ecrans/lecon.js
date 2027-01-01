@@ -5,6 +5,7 @@ import { son } from '../noyau/sons.js';
 import { aller } from '../noyau/routeur.js';
 import { ICONES } from '../composants/icones.js';
 import { bulleKameo, cadre } from '../composants/cadre.js';
+import { outils } from '../composants/aide.js';
 import { colorer } from '../composants/couleurs-code.js';
 import { SOURCES } from '../donnees/outils.js';
 import { defi } from '../defis/index.js';
@@ -24,12 +25,17 @@ export function lecon(theme, l) {
   [cours, lancerQuiz, lancerDefi][etape](theme, l);
 }
 
-// Le cours se dévoile bloc par bloc.
+const PAR_BLOC = 3;
+
+// Le cours se dévoile bloc par bloc : idées, exemple, boîte à outils, réflexe.
 function cours(theme, l) {
   const [nom, url] = SOURCES[l.s || SOURCE_THEME[theme.id]];
+  const boites = [];
+  for (let i = 0; i < l.o.length; i += PAR_BLOC) boites.push(l.o.slice(i, i + PAR_BLOC));
   const blocs = [
     ...l.c.map((p, i) => `<div class="bloc idee"><span class="numero" style="background:${theme.couleur}">${i + 1}</span><p>${esc(p)}</p></div>`),
     `<div class="bloc"><pre class="exemple" style="--c:${theme.couleur}">${colorer(l.x)}</pre></div>`,
+    ...boites.map((b, i) => `<div class="bloc boite-outils" style="--c:${theme.couleur}"><h2>Boîte à outils${boites.length > 1 ? ` ${i + 1} / ${boites.length}` : ''}</h2>${i ? '' : '<p class="note">Tout ce qui sert au quiz et au défi est ici.</p>'}${outils(b)}</div>`),
     `<div class="bloc">${bulleKameo(theme.id, `<b>Réflexe de pro :</b> ${esc(l.r)}`, 'lit')}<a class="source" href="${url}" target="_blank" rel="noopener">${ICONES.lien} ${esc(nom)}</a></div>`,
   ];
   peindre(cadre({ avance: 4, corps: `<small class="surtitre" style="color:${theme.couleur}">Cours rapide</small><h1>${esc(l.t)}</h1>${blocs.join('')}`, pied: '<button class="btn" id="go">Continuer</button>' }));

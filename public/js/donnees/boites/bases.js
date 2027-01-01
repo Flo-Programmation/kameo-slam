@@ -1,0 +1,30 @@
+// Outils communs à plusieurs leçons : [nom, explication, exemple].
+export const JS = {
+  fonction: ["function et return", "function donne un nom à un calcul. Les valeurs reçues arrivent entre les parenthèses. return renvoie le résultat.", `function double(n) {\n  return n * 2\n}\ndouble(4)   // 8`],
+  constante: ["const", "Range un résultat sous un nom, pour le relire ensuite.", `const prix = 10 * 3   // 30`],
+  si: ["if", "Lance la suite si la condition est vraie. Après un return, la fonction s'arrête : pas besoin de else.", `if (age >= 18) return "majeur"\nreturn "mineur"`],
+  comparer: ["=== < > >= <=", "Comparent deux valeurs et donnent true (vrai) ou false (faux). === veut dire égal.", `5 > 3              // true\n"admin" === "client"   // false`],
+  et: ["&&", "Et : vrai si les deux conditions sont vraies.", `true && false   // false`],
+  ou: ["||", "Ou : vrai si au moins une condition est vraie.", `true || false   // true`],
+  non: ["!", "Inverse vrai et faux. Une valeur vide, null ou undefined compte comme faux.", `!true   // false\n!null   // true`],
+  coller: ["+ entre des textes", "Colle des textes et des valeurs bout à bout.", `"Table " + 4 + " prête"   // "Table 4 prête"`],
+  lettre: ["texte[0]", "Lit un caractère. La numérotation commence à 0.", `"Payet"[0]   // "P"`],
+  propriete: ["objet.nom", "Un objet regroupe des valeurs qui ont un nom. Le point lit une valeur. Si elle n'existe pas, on obtient undefined.", `const pc = { marque: "Dell" }\npc.marque   // "Dell"\npc.prix     // undefined`],
+  fleche: ["x => ...", "Une petite fonction sans nom. À gauche ce qu'elle reçoit, à droite ce qu'elle renvoie.", `n => n * 2   // reçoit 4, renvoie 8`],
+  filter: ["filter", "Garde les éléments d'un tableau qui répondent vrai. Renvoie un nouveau tableau.", `[4, 12, 15].filter(n => n > 10)   // [12, 15]`],
+  map: ["map", "Transforme chaque élément d'un tableau. Renvoie un nouveau tableau.", `[1, 2, 3].map(n => n * 10)   // [10, 20, 30]`],
+  reduce: ["reduce", "Résume un tableau en une valeur. Le total part de 0, puis on ajoute chaque élément.", `[5, 3, 2].reduce((total, n) => total + n, 0)   // 10`],
+  length: ["length", "Donne la taille d'un tableau ou d'un texte.", `[7, 8, 9].length   // 3\n[].length          // 0`],
+  max: ["Math.max", "Renvoie le plus grand des nombres donnés. Math.max(0, x) empêche de descendre sous 0.", `Math.max(4, 9)    // 9\nMath.max(0, -5)   // 0`],
+  round: ["Math.round", "Arrondit au nombre entier le plus proche.", `Math.round(7.6)   // 8`],
+  secours: ["??", "Donne une valeur de secours si la première est null ou undefined.", `null ?? "vide"   // "vide"\n5 ?? "vide"      // 5`],
+};
+export const PHP = {
+  recues: ["$_GET, $_POST, $_SESSION", "Trois tableaux fournis par PHP : ce qui vient de l'URL, ce qui vient du formulaire, ce qui est gardé sur le serveur pour cette personne.", `$_GET['page']       // ?page=2 dans l'URL\n$_SESSION['panier']  // gardé côté serveur`],
+  secours: ["??", "Donne une valeur de secours si la clé n'existe pas.", `$page = $_GET['page'] ?? 1;`],
+  non: ["!", "Inverse une condition : vrai devient faux. Se lit « si ce n'est pas »."," if (!$ouvert) { echo 'Fermé'; }".trim()],
+  coller: ["Le point", "Colle deux textes en PHP.", `'Table ' . 4   // 'Table 4'`],
+  arret: ["http_response_code puis exit", "Le premier envoie le code de la réponse, le second arrête le script sur place.", `http_response_code(404);\nexit;`],
+  hasard: ["bin2hex(random_bytes(n))", "Fabrique un texte au hasard, impossible à deviner.", `bin2hex(random_bytes(4))   // '9f3a61c0'`],
+  typage: ["Types des fonctions", "On écrit le type devant chaque valeur reçue, et le type renvoyé après les deux points. float : nombre à virgule. bool : vrai ou faux. string : texte.", `function double(float $n): float {\n    return $n * 2;\n}`],
+};

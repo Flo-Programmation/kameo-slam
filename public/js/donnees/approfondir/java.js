@@ -43,6 +43,16 @@ lecon('j13', 'API REST avec Spring Boot', ['Spring Boot démarre un serveur en q
 lecon('j14', 'Algorithmes et complexité', ['La complexité dit comment le temps grandit avec la taille. O(1) constant, O(log n) recherche dichotomique, O(n) parcours, O(n²) double boucle.', 'Avec 10 000 éléments, O(n²) fait 100 millions d\'étapes.'],
  'n = 1 000 000\nparcours simple : 1 000 000 étapes\ndichotomie      : 20 étapes (liste triée)', 'Une double boucle sur une liste cache souvent un HashMap oublié.',
  [q('Recherche dichotomique', 'O(log n)', 'O(n) | O(n²)'), q('Elle exige une liste', 'Triée', 'Vide | De textes'), q('Lecture dans un HashMap', 'O(1) en moyenne', 'O(n²) | O(n log n)')],
- js('En JavaScript, écris chercher(tab, x) par dichotomie : l\'indice de x dans un tableau trié, ou -1.', 'function chercher(tab, x) {\n  let debut = 0, fin = tab.length - 1\n\n}', [['chercher([1,3,5,7,9], 7)', 3], ['chercher([1,3,5,7,9], 4)', -1], ['chercher([2], 2)', 0], ['chercher([], 1)', -1]], 'function chercher(tab, x) {\n  let debut = 0, fin = tab.length - 1\n  while (debut <= fin) {\n    const milieu = Math.floor((debut + fin) / 2)\n    if (tab[milieu] === x) return milieu\n    if (tab[milieu] < x) debut = milieu + 1\n    else fin = milieu - 1\n  }\n  return -1\n}', ['Boucle tant que debut <= fin.', 'milieu = Math.floor((debut + fin) / 2)', 'Si tab[milieu] < x, debut = milieu + 1.'])),
+ trous('Complète la recherche par dichotomie : elle renvoie la position de x dans un tableau trié, ou -1.', 'Java', `int chercher(int[] tab, int x) {
+  int debut = 0;
+  int fin = tab.length - 1;
+  [[while]] (debut <= fin) {
+    int milieu = (debut + fin) / 2;
+    if (tab[milieu] == x) return [[milieu]];
+    if (tab[milieu] < x) debut = [[milieu + 1]];
+    else fin = [[milieu - 1]];
+  }
+  return [[-1]];
+}`, 'if | tab.length | x', 'À chaque tour, la zone à fouiller est divisée par deux : 20 tours suffisent pour un million de valeurs.')),
 ] },
 ];

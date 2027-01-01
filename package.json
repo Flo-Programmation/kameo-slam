@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "python -m http.server 8000 --directory public",
-    "test": "node tests/lecons.test.js && node tests/fichiers.test.js && node tests/styles.test.js"
+    "test": "node tests/lecons.test.js && node tests/programme.test.js && node tests/fichiers.test.js && node tests/styles.test.js"
   },
   "devDependencies": { "sql.js": "1.10.3" }
 }

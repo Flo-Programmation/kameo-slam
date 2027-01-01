@@ -14,9 +14,22 @@ function executer(code, tests) {
   });
 }
 
+// Les erreurs du moteur sont en anglais et changent selon le navigateur : on les explique.
+const ERREURS = [
+  [/(?:Can't find variable: |^)([\w$]+)(?: is not defined|$)/, m => `${m[1]} n'existe pas ici. Vérifie l'orthographe et utilise les noms écrits entre les parenthèses de la fonction`],
+  [/not a function/i, () => 'un nom suivi de parenthèses n\'est pas une fonction. Vérifie l\'orthographe et les majuscules'],
+  [/(?:undefined|null)/, () => 'une valeur est vide (null ou undefined) au moment où tu la lis'],
+  [/constant|readonly/i, () => 'une valeur rangée avec const ne change pas. Utilise let'],
+  [/unexpected|missing|expected|invalid|token|unterminated/i, () => 'il manque un signe ou il y en a un en trop : parenthèse, accolade ou guillemet'],
+];
+export function expliquer(message) {
+  for (const [r, dire] of ERREURS) { const m = message.match(r); if (m) return dire(m); }
+  return message;
+}
+
 export async function corrigerJS(defi, code) {
   const r = await executer(code, defi.tests);
-  const lignes = r.map((x, i) => ({ ok: x.v === JSON.stringify(defi.tests[i][1]), texte: `${defi.tests[i][0]} → ${x.e || x.v}` }));
+  const lignes = r.map((x, i) => ({ ok: x.v === JSON.stringify(defi.tests[i][1]), texte: `${defi.tests[i][0]} → ${x.e ? `erreur, ${expliquer(x.e)}` : x.v ?? 'rien, il manque return'}` }));
   return { gagne: lignes.every(l => l.ok), lignes };
 }
 

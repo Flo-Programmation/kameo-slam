@@ -28,11 +28,15 @@ echo htmlspecialchars($commentaire, ENT_QUOTES, 'UTF-8');
 // JavaScript : du texte, pas du HTML
 zone.textContent = saisie;`,r:'Échappe au moment d\'afficher, selon l\'endroit où tu affiches.',
 q:[['Un commentaire contenant un script est gardé en base. C\'est une XSS',['Stockée','Réfléchie','DOM'],[0]],['En JavaScript, quelle écriture affiche la saisie sans l\'exécuter ?',['textContent','innerHTML','document.write'],[0]],['Quelles mesures limitent le XSS ?',['htmlspecialchars','En tête Content Security Policy','Passer en police plus grande'],[0,1]]],
-d:{k:'js',e:'Écris echapper(texte) : remplace &, < et > par &amp;, &lt; et &gt;.',start:`function echapper(texte) {
-  return texte
-}`,tests:[['echapper("<b>")','&lt;b&gt;'],['echapper("a & b")','a &amp; b'],['echapper("<&>")','&lt;&amp;&gt;']],sol:`function echapper(texte) {
-  return texte.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
-}`,h:['La méthode replaceAll remplace toutes les occurrences.','L\'ordre compte : un des trois signes se traite en premier.','Commence par &, sinon tu échappes deux fois.']}},
+d:{k:'code',lang:'PHP et JavaScript',e:'Ces deux affichages laissent passer un script. Corrige les : échappe en PHP, affiche du texte simple en JavaScript.',start:`// PHP : le nom vient de l'URL
+echo $_GET['nom'];
+
+// JavaScript : le message vient d'un visiteur
+bulle.innerHTML = message`,must:[[/echo[^;]*htmlspecialchars\s*\(\s*\$_GET\s*\[\s*['"]nom['"]\s*\]/i,'PHP : entoure la valeur avec htmlspecialchars'],[/bulle\s*\.\s*textContent\s*=\s*message/,'JavaScript : affiche avec textContent']],ban:[[/innerHTML|document\.write/,'innerHTML exécute encore le script']],sol:`// PHP
+echo htmlspecialchars($_GET['nom']);
+
+// JavaScript
+bulle.textContent = message`,h:['Une seule chose change de chaque côté.','En PHP, la fonction entoure $_GET[\'nom\'].','En JavaScript, remplace innerHTML par textContent.']}},
 {id:'c4',t:'Mots de passe et hachage',c:['On ne stocke jamais un mot de passe en clair. On stocke une empreinte, calculée avec une fonction lente et un sel.','Chiffrer est réversible avec une clé. Hacher ne l\'est pas.'],x:`$hash = password_hash($mdp, PASSWORD_DEFAULT);
 
 if (password_verify($saisie, $hash)) {
@@ -89,22 +93,15 @@ q:[['Le code 401 signifie',['Non authentifié','Succès','Erreur du serveur'],[0
 d:{k:'pick',e:'Touche les lignes suspectes.',lines:[['10:01 10.0.0.5 GET /produits 200',false],['10:02 45.9.1.7 GET /produit?id=1\' OR 1=1 500',true],['10:02 45.9.1.7 GET /produit?id=1 UNION SELECT 500',true],['10:03 10.0.0.8 POST /panier 200',false],['10:04 45.9.1.7 GET /admin 403',true]],ask:'Quelle attaque ?',opts:['Injection SQL','Force brute','Hameçonnage'],good:0,why:'La même IP teste des injections puis vise /admin. On la bloque et on corrige avec des requêtes préparées.',h:['Une adresse IP revient.','Regarde ce qui suit id=.','Trois lignes viennent de 45.9.1.7.']}},
 {id:'c9',t:'Chiffrement et HTTPS',c:['Symétrique : la même clé chiffre et déchiffre (AES). Asymétrique : une clé publique et une clé privée (RSA).','HTTPS : TLS vérifie l\'identité du serveur par certificat, puis chiffre les échanges.'],x:'Clé publique  : tout le monde\nClé privée    : le propriétaire\nCertificat    : lie une clé publique à un nom\nSignature     : intégrité et preuve',r:'HTTPS protège le trajet. Il ne corrige pas une faille du site.',
 q:[['AES est un chiffrement',['Symétrique','Asymétrique','Un hachage'],[0]],['Pour m\'envoyer un secret, tu chiffres avec',['Ma clé publique','Ma clé privée','Ton mot de passe'],[0]],['HTTPS apporte',['Confidentialité du trajet','Intégrité du trajet','Protection contre l\'injection SQL'],[0,1]]],
-d:{k:'js',e:'Chiffre de César : écris cesar(mot, n) qui décale des lettres minuscules de n positions.',start:`function cesar(mot, n) {
-  return mot
-}`,tests:[['cesar("abc",1)','bcd'],['cesar("xyz",3)','abc'],['cesar("sio",0)','sio']],sol:`function cesar(mot, n) {
-  return [...mot].map(c =>
-    String.fromCharCode((c.charCodeAt(0) - 97 + n) % 26 + 97)
-  ).join('')
-}`,h:['charCodeAt donne le numéro d\'une lettre, a vaut 97.','Le reste % 26 fait revenir à a après z.','String.fromCharCode refait une lettre.']}},
+d:{k:'paires',e:'Associe chaque élément à son rôle.',couples:[['AES','Une seule clé pour chiffrer et déchiffrer'],['Clé publique','Donnée à tout le monde'],['Clé privée','Gardée par son propriétaire'],['Certificat','Lie une clé publique à un nom'],['Signature','Intégrité et preuve']],why:'Avec deux clés, l\'une se donne et l\'autre reste chez toi. Le certificat prouve à qui appartient la clé publique.'}},
 {id:'c10',t:'Déni de service et réseau',c:['DoS : saturer un service. DDoS : depuis de nombreuses machines.','Défenses : pare feu, limitation de débit, CDN, filtrage chez l\'hébergeur. Homme du milieu : écoute entre deux machines, contrée par TLS.'],x:'Pare feu : filtre les flux\nDMZ      : zone des serveurs publics\nVPN      : tunnel chiffré\nIDS/IPS  : détecte / bloque',r:'N\'ouvre que les ports utiles.',
 q:[['Un DDoS vise surtout',['La disponibilité','La confidentialité','La preuve'],[0]],['Où placer un serveur web public ?',['En DMZ','Sur le poste du directeur','Dans le réseau comptable'],[0]],['Sur un WiFi public, quoi utiliser ?',['VPN','Sites en HTTPS','Partage de fichiers ouvert'],[0,1]]],
-d:{k:'js',e:'Limite de débit : écris bloque(ips, max) qui renvoie les IP vues plus de max fois, sans doublon.',start:`function bloque(ips, max) {
-  return []
-}`,tests:[['bloque(["a","a","a","b"],2)',['a']],['bloque(["a","b"],1)',[]],['bloque(["x","y","x","y"],1)',['x','y']]],sol:`function bloque(ips, max) {
-  const n = {}
-  ips.forEach(ip => n[ip] = (n[ip] || 0) + 1)
-  return Object.keys(n).filter(ip => n[ip] > max)
-}`,h:['Compte chaque IP dans un objet.','Object.keys donne les IP comptées.','filter garde celles au dessus de max.']}},
+d:{k:'js',e:'Limite de débit : écris depasse(ips, ip, max), vrai si cette IP apparaît plus de max fois dans la liste ips.',start:`function depasse(ips, ip, max) {
+  return false
+}`,tests:[['depasse(["10.0.0.1","10.0.0.1","10.0.0.2"], "10.0.0.1", 1)',true],['depasse(["10.0.0.1","10.0.0.1"], "10.0.0.1", 2)',false],['depasse([], "10.0.0.1", 0)',false]],sol:`function depasse(ips, ip, max) {
+  const visites = ips.filter(x => x === ip)
+  return visites.length > max
+}`,h:['Garde d\'abord les visites de cette IP.','ips.filter(x => x === ip) donne un tableau plus court.','Compare sa taille, length, avec max.']}},
 {id:'c11',t:'Sauvegardes et reprise',c:['Règle 3 2 1 : 3 copies, 2 supports, 1 hors site. Un rançongiciel chiffre aussi les sauvegardes branchées.','Complète : tout. Incrémentale : depuis la dernière sauvegarde. Différentielle : depuis la dernière complète. RPO : perte acceptée. RTO : délai de remise en route.'],x:'Dim : complète\nLun : incrémentale (changements de lundi)\nMar : incrémentale (changements de mardi)',r:'Une sauvegarde non testée ne compte pas.',
 q:[['Pour restaurer des incrémentales il faut',['La complète et toutes les suivantes','La dernière incrémentale','Rien'],[0]],['RPO désigne',['La perte de données acceptée','Le prix','Le nombre de serveurs'],[0]],['Contre un rançongiciel',['Copie hors ligne','Mises à jour','Un seul disque toujours branché'],[0,1]]],
 d:{k:'talk',who:'payet',end:'Je dormirai mieux. Merci !',steps:[['Tous mes fichiers sont illisibles et on me demande de l\'argent.','Débranchez le réseau et ne payez pas, on isole le poste.','Payez vite.','Rien ne garantit le retour des fichiers.','Continuez à travailler.','Ça va se propager !'],['Ma sauvegarde est sur un disque resté branché.','Il faut le vérifier à part, puis garder une copie hors ligne.','Parfait, restaurez dessus.','Il est peut être chiffré aussi.','Jetez le.','Sans regarder ?'],['Et pour la suite ?','Règle 3 2 1 avec un test de restauration chaque mois.','Un antivirus suffit.','Il ne restaure rien.','Plus de sauvegarde.','Quoi ?']]}},
@@ -113,8 +110,8 @@ q:[['Délai pour notifier la CNIL',['72 h','1 an','24 min'],[0]],['Données pers
 d:{k:'js',e:'Pseudonymise : écris masque(email) qui garde la 1re lettre puis *** avant le @.',start:`function masque(email) {
   return email
 }`,tests:[['masque("florian@mail.re")','f***@mail.re'],['masque("a@b.fr")','a***@b.fr']],sol:`function masque(email) {
-  const [nom, domaine] = email.split('@')
-  return nom[0] + '***@' + domaine
-}`,h:['split coupe le texte sur le @.','nom[0] donne la 1re lettre.','Recolle avec +.']}}
+  const morceaux = email.split('@')
+  return morceaux[0][0] + '***@' + morceaux[1]
+}`,h:['split coupe le texte sur le @.','morceaux[0][0] donne la 1re lettre du 1er morceau.','Recolle la lettre, \'***@\' et morceaux[1] avec +.']}}
   ],
 };

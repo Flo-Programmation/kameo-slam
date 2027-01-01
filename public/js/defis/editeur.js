@@ -20,7 +20,7 @@ async function corriger(d, code) {
   }
   if (d.k === 'js') {
     const r = await corrigerJS(d, code);
-    return { gagne: r.gagne, sortie: `<div class="tests mono">${r.lignes.map(l => `<div class="${l.ok ? 'vert' : 'rouge'}">${l.ok ? 'Réussi' : 'Raté'} : ${esc(l.texte)}</div>`).join('')}</div>`, message: r.gagne ? '<b>Tous les tests passent.</b>' : '<b>Un test échoue.</b> Regarde la sortie.' };
+    return { gagne: r.gagne, sortie: `<div class="tests mono">${r.lignes.map(l => `<div class="${l.ok ? 'vert' : 'rouge'}">${l.ok ? 'Réussi' : 'Raté'} : ${esc(l.texte)}</div>`).join('')}</div>`, message: r.gagne ? '<b>Tous les tests passent.</b>' : `<b>${r.lignes.filter(l => !l.ok).length} test${r.lignes.filter(l => !l.ok).length > 1 ? 's' : ''} sur ${r.lignes.length} à corriger.</b> Regarde la sortie au dessus.` };
   }
   const r = corrigerRegles(d, code), n = r.manques.length;
   return { gagne: r.gagne, sortie: r.gagne ? `<p>Une solution possible :</p><pre>${esc(d.sol)}</pre>` : '', message: r.gagne ? '<b>Tout y est.</b>' : `<b>Il reste ${n} point${n > 1 ? 's' : ''}.</b> ${esc(r.manques[0])}.` };
@@ -128,6 +128,7 @@ export function editeur(theme, d, { lecon, quitter, reussi }) {
     bouton.disabled = false;
     sortie.innerHTML = r.sortie;
     verdict(r.gagne, r.message);
+    if (r.sortie) sortie.scrollIntoView({ block: 'center', behavior: 'smooth' });
     son(r.gagne ? 'ok' : 'ko', 3);
     vibrer(r.gagne ? 30 : [60, 40, 60]);
     humeur(r.gagne ? 'happy' : 'sad');

@@ -24,9 +24,15 @@ export function mission(theme, d, pose) {
     ${lignes.length ? `<pre>${colorer(lignes.join('\n'))}</pre>` : ''}<ol class="comment">${COMMENT[d.k].map(t => `<li>${esc(t)}</li>`).join('')}</ol></section>`;
 }
 
+// La boîte à outils : chaque fonction, mot clé ou fait utilisé par le quiz et le défi.
+const detail = ([, texte, exemple]) => `${esc(texte)}${exemple ? `<pre>${colorer(exemple)}</pre>` : ''}`;
+export const outils = liste => `<dl class="outils">${liste.map(o => `<div><dt>${esc(o[0])}</dt><dd>${detail(o)}</dd></div>`).join('')}</dl>`;
+// Version courte pour le défi : on touche un nom pour lire son explication.
+const outilsPlies = liste => `<div class="plies">${liste.map(o => `<details><summary>${esc(o[0])}</summary><div>${detail(o)}</div></details>`).join('')}</div>`;
+
 // Le cours de la leçon, ouvert ou fermé selon le dernier choix du joueur.
 export const rappel = (theme, lecon) => `<details class="rappel" id="rappel" style="--c:${theme.couleur}" ${etat.rappelFerme ? '' : 'open'}><summary>${ICONES.cahier}<span class="grow">Rappel du cours</span></summary>
-  <h3>${esc(lecon.t)}</h3><ul>${lecon.c.map(p => `<li>${esc(p)}</li>`).join('')}</ul><b>Exemple</b><pre>${colorer(lecon.x)}</pre><p><b>Réflexe de pro :</b> ${esc(lecon.r)}</p></details>`;
+  <h3>${esc(lecon.t)}</h3><ul>${lecon.c.map(p => `<li>${esc(p)}</li>`).join('')}</ul><b>Exemple</b><pre>${colorer(lecon.x)}</pre><b>Boîte à outils</b> <small>Touche un nom pour le revoir.</small>${outilsPlies(lecon.o)}<p><b>Réflexe de pro :</b> ${esc(lecon.r)}</p></details>`;
 
 export function brancherRappel() {
   $('#rappel summary').onclick = () => { etat.rappelFerme = $('#rappel').open; sauver(); son('page'); };

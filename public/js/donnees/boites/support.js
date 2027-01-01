@@ -1,0 +1,162 @@
+// Boîte à outils de chaque leçon de support et gestion de projet.
+import { JS } from './bases.js';
+
+export default {
+  i1: [
+    ["Questions à poser", "Depuis quand ? Un message s'affiche ? Qu'est ce qui a changé ?"],
+    ["Ping", "Une commande qui demande à une machine si elle répond. Un échec : mauvaise adresse, câble débranché ou machine éteinte."],
+    ["Adresse IP fixe", "La box donne des adresses qui changent. Pour une imprimante, on en réserve une, toujours la même."],
+    ["Clore", "On ferme le ticket après l'accord de l'utilisateur."],
+  ],
+  i2: [
+    ["GLPI", "Un logiciel libre qui gère le parc et les tickets au même endroit."],
+    ["Conformité", "Plus de postes installés que de licences achetées : non conforme. Il manque la différence."],
+    JS.fonction,
+    ["La soustraction", "Le signe moins retire un nombre d'un autre. Le résultat est négatif si le premier est plus petit.", `12 - 10   // 2\n8 - 10    // -2`],
+    JS.max, JS.si,
+  ],
+  i3: [
+    ["Point unique de panne", "Une pièce dont la panne arrête tout. La redondance la double."],
+    ["Onduleur", "Une batterie qui prend le relais pendant une coupure de courant."],
+    ["SLA", "Service level agreement : un engagement de service écrit."],
+    JS.fonction,
+    ["Calculer un pourcentage", "La partie divisée par le total, puis fois 100. Les parenthèses se calculent d'abord.", `(20 - 5) / 20 * 100   // 75`],
+    JS.round,
+    ["Garder 2 décimales", "Fois 100, on arrondit, puis divisé par 100.", `Math.round(3.14159 * 100) / 100   // 3.14`],
+  ],
+  i4: [
+    ["git switch -c", "Ouvre une nouvelle branche et se place dessus.", `git switch -c page-contact`],
+    ["git add", "Choisit les fichiers à enregistrer. Le point veut dire tous.", `git add style.css   # un fichier\ngit add .           # tout`],
+    ["git commit -m", "Enregistre en local, avec un message entre guillemets.", `git commit -m "Ajoute le menu"`],
+    ["git push -u origin", "Envoie la branche vers origin, le dépôt en ligne.", `git push -u origin page-contact`],
+    ["git pull", "Récupère le travail des autres et l'intègre au tien."],
+    [".gitignore", "La liste des fichiers à ne pas versionner : .env, mots de passe."],
+  ],
+  i5: [
+    ["La moyenne", "La somme des notes divisée par leur nombre."],
+    ["Diviser par zéro", "Avec une liste vide, le calcul donne NaN, « pas un nombre ». On traite ce cas en premier.", `0 / 0   // NaN`],
+    JS.fonction, JS.si, JS.length, JS.reduce,
+    ["=== et /", "=== teste l'égalité. / divise.", `[].length === 0   // true\n12 / 4            // 3`],
+  ],
+  i6: [
+    ["Bits restants", "32 bits au total, moins le masque. Un /24 laisse 8 bits aux machines. 8 bits donnent 256 adresses, moins 2 : 254 machines."],
+    ["**", "Puissance. 2 ** n multiplie 2 par lui même, n fois.", `2 ** 3    // 8\n2 ** 10   // 1024`],
+    ["Les parenthèses", "Le calcul entre parenthèses se fait d'abord.", `2 ** (5 - 1)   // 16`],
+    JS.fonction,
+    ["Passerelle", "La sortie du réseau, souvent la box. Deux machines du même réseau se parlent sans elle."],
+  ],
+  i7: [
+    ["22, 53, 443", "SSH : commande à distance. DNS : les noms. HTTPS : le web chiffré."],
+    ["3306 et 3389", "MySQL et le bureau à distance (RDP). À ne jamais ouvrir sur Internet."],
+    ["TCP ou UDP", "TCP pour une page ou un fichier. UDP pour un appel vidéo : mieux vaut perdre une image et rester en direct."],
+  ],
+  i8: [
+    ["DORA", "Discover : le PC cherche. Offer : le serveur propose. Request : le PC demande. Acknowledge : le serveur confirme."],
+    ["Bail", "La durée pendant laquelle l'adresse est prêtée."],
+    ["MX", "L'enregistrement du courrier."],
+    ["Un test rapide", "ping 8.8.8.8 marche et ping google.fr échoue : Internet va bien, la traduction du nom non. C'est un problème de DNS."],
+  ],
+  i9: [
+    ["Un poste ou tous", "Tous les postes touchés : on regarde le matériel commun, box, switch, serveur. Un seul : on regarde ce poste."],
+    ["ipconfig", "Montre l'adresse IP du poste. Premier contrôle après le câble et le wifi."],
+    ["ping", "Teste si une machine répond. D'abord la passerelle, puis 8.8.8.8 pour Internet."],
+    ["nslookup et tracert", "nslookup teste le DNS. tracert montre le chemin."],
+  ],
+  i10: [
+    ["chmod", "Change les droits : trois chiffres, puis le fichier. 7 = 4 + 2 + 1, tout. 6 = lire et écrire. 5 = lire et exécuter. 4 = lire. 0 = rien. 777 est dangereux : tout le monde modifie.", `chmod 644 notes.txt\n# moi : lire et écrire, les autres : lire`],
+    ["chown", "Change le propriétaire : utilisateur:groupe, puis le dossier. www-data est le compte du serveur web.", `chown lea:lea rapport.txt`],
+    ["tail -f", "Suit un fichier en direct : chaque nouvelle ligne s'affiche.", `tail -f connexions.log`],
+    [".sh", "Un script : un fichier de commandes. Il a besoin du droit d'exécution pour se lancer."],
+  ],
+  i11: [
+    ["Désactiver un compte", "La personne n'entre plus, ses fichiers restent. On le fait le jour du départ."],
+    ["Un remplaçant", "Il reçoit son propre compte, avec les mêmes groupes. Un mot de passe ne se transmet jamais."],
+    ["Les mails d'un salarié parti", "Une réponse automatique, puis un accès encadré par la direction."],
+  ],
+  i12: [
+    ["SLA", "L'engagement écrit, par exemple : rétabli en 4 heures au plus."],
+    ["Escalader", "Transmettre le ticket au niveau supérieur, avec ce qui a déjà été essayé."],
+    ["Un test simple", "C'est cassé : incident. Ça revient souvent : problème. C'est prévu : changement. On veut quelque chose en plus, comme un logiciel à installer : demande."],
+  ],
+  i13: [
+    ["Amortir à parts égales", "Le prix divisé par la durée donne la perte par an. Après quelques années, on retire cette perte autant de fois.", `// 900 euros sur 3 ans, après 2 ans\n900 / 3         // 300 par an\n900 - 300 * 2   // 300 restants`],
+    ["DEEE", "Déchets d'équipements électriques et électroniques."],
+    JS.fonction, JS.round, JS.max,
+  ],
+  i14: [
+    ["Domaine public", "Une œuvre libre de droits. Un code sans licence n'en fait pas partie : il reste protégé."],
+    ["GPL et logiciel vendu fermé", "La GPL oblige à partager les sources du logiciel distribué. Pour un logiciel fermé, on cherche du MIT ou de l'Apache."],
+    ["MIT", "On réutilise, même pour vendre, en gardant la mention de l'auteur."],
+  ],
+  i15: [
+    ["Valeurs à surveiller", "Disque au dessus de 85 %. Réponse d'une base au dessus d'une seconde (1 000 ms). Certificat à moins de 15 jours."],
+    ["Libérer de la place", "Un disque plein bloque l'écriture de la base. On libère, puis on traite la cause : journaux trop gros, sauvegardes oubliées."],
+    ["RTO et RPO", "RTO : la durée d'arrêt acceptée. RPO : les données perdues acceptées, en temps."],
+  ],
+  i16: [
+    ["Une bonne story", "Elle apporte une valeur à quelqu'un, et ses critères sont vérifiables."],
+    ["Planification", "Au début du sprint : choisir le travail."],
+    ["Mêlée quotidienne", "15 minutes par jour pour se synchroniser."],
+    ["Revue", "À la fin : montrer le produit au client."],
+    ["Rétrospective", "Parler de la façon de travailler, pour améliorer l'équipe."],
+    ["Affinage", "Préparer les prochaines stories : les découper, les préciser."],
+  ],
+  i17: [
+    ["MoSCoW", "Must : indispensable. Should : important. Could : confort. Won't : exclu cette fois."],
+    ["Version 1", "On garde la fonction qui répond au besoin, on note le reste pour plus tard."],
+    ["Site ou application", "Un site s'ouvre sans installation et coûte moins cher. Il suffit souvent pour réserver."],
+  ],
+  i18: [
+    ["Calculer la marge", "La durée du chemin critique moins la durée de l'autre chemin. Dans l'exemple : 10 moins 7 donne 3 jours."],
+    ["Jalon", "Un point de contrôle avec une date, sans durée."],
+    JS.fonction, JS.reduce,
+    ["La soustraction", "On retire la somme du nombre de départ.", `const somme = [2, 1].reduce((t, n) => t + n, 0)   // 3\n8 - somme   // 5`],
+  ],
+  i19: [
+    ["Déploiement", "Le diagramme des serveurs : quoi tourne où."],
+    ["Visibilité", "+ public, - privé, # protégé."],
+    ["Statuts", "Les statuts d'une commande (payée, envoyée, livrée) se dessinent dans un diagramme d'états."],
+  ],
+  i20: [
+    ["Pull request", "Une demande de relecture avant la fusion dans main. Un collègue lit, commente, accepte."],
+    ["Préproduction", "Une copie de la production pour un dernier essai, sans vrais clients."],
+    ["Rollback", "Remettre la version précédente quand la nouvelle casse."],
+    ["Dans l'ordre", "Pousser, tester, relire, fusionner, préproduction, production."],
+  ],
+  i21: [
+    ["Marqueurs", "<<<<<<<, ======= et >>>>>>> entourent les deux versions. On garde la bonne ligne et on supprime ces signes."],
+    ["Finir le conflit", "Lancer les tests, puis git add, git commit, git push."],
+    ["git pull origin main", "Récupère main. C'est là que le conflit apparaît, sur ton poste."],
+    ["git stash", "Met de côté un travail en cours. git stash pop le reprend."],
+  ],
+  i22: [
+    ["Registrar", "L'entreprise qui vend le nom de domaine."],
+    ["Hébergeur", "L'entreprise qui fait tourner le site sur ses serveurs."],
+    ["Certificat TLS", "Prouve l'identité du site et permet HTTPS."],
+  ],
+  i23: [
+    ["Avenant", "Un ajout écrit à un devis déjà signé. Une page ou une boutique en plus : avenant ou nouveau devis."],
+    ["Répondre sur le prix", "On montre ce que le prix contient, sans critiquer les autres et sans baisser tout de suite."],
+    ["Solde", "Ce qui reste à payer après l'acompte, à la livraison."],
+  ],
+  i24: [
+    ["Notice utilisateur", "Des étapes numérotées et des captures d'écran. Pas de code."],
+    ["Secret dans un README", "Un mot de passe publié est connu de tous, même effacé ensuite : Git garde l'historique. On le change partout, puis on le retire."],
+    ["Phrase inutile", "« Ça marche chez moi » n'aide personne. On écrit la version et la commande."],
+    ["Commentaire de code", "Il explique pourquoi. Le code montre déjà comment. On l'écrit pendant le travail : un an après, on a oublié."],
+  ],
+  i25: [
+    ["Source primaire", "Celui qui fait l'information : le site officiel du projet."],
+    ["Flux RSS", "Une adresse qui apporte les nouveaux articles dans un lecteur, sans visiter chaque site."],
+    ["Les étapes", "Sujet, sources, collecte, tri, résumé, partage."],
+    ["Une bonne fiche", "La date, le lien, un résumé avec tes mots, et l'effet sur ton travail."],
+  ],
+  i26: [
+    ["Justifier", "Donner un argument tiré du dossier : une annexe, un chiffre, une phrase du contexte."],
+    ["Le temps par question", "2 min 30 par point. Une question à 2 points prend environ 5 minutes."],
+    ["Constat, risque, solution", "Le plan qui marche : ce qui se voit dans l'annexe, ce qui arrive si on ne fait rien, la mesure nommée."],
+    ["Phrase vide", "« La sécurité c'est important » ne rapporte rien : elle marche pour n'importe quel sujet."],
+    ["Argon2 avec sel", "La réponse attendue pour stocker un mot de passe : hachage lent et irréversible."],
+    ["Écrire la structure", "Sur un trigger bloqué, pose CREATE TRIGGER, le moment, la table, BEGIN et END. Des points sont déjà là."],
+  ],
+};

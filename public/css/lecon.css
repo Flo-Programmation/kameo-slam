@@ -95,3 +95,19 @@ details.memo { border: 2px solid var(--line); border-radius: 16px; padding: 0 16
 .sacre { background: radial-gradient(circle at 50% 30%, #FFF1C9, #fff 65%); } .chiffres .chaud { border-color: #F5B68A; background: #FFF3EA; } .chaud .ico { animation: vivant .7s infinite; }
 .gains { width: 100%; display: flex; flex-direction: column; gap: 10px; } .gains li { display: flex; align-items: center; gap: 14px; text-align: left; background: linear-gradient(100deg, #FFF3D6, #FFE7EC); border-radius: 18px; padding: 12px 16px; animation: arrive .6s cubic-bezier(.2, 1.6, .4, 1) backwards; animation-delay: calc(1.2s + var(--i) * .65s); } .gains .ico { width: 38px; height: 38px; } .gains small { display: block; }
 @media (max-width: 420px) { .lecon .kameo.mini { width: 108px; } .parle { gap: 14px; } }
+
+/* boîte à outils du cours, du rappel et de la fiche */
+.boite-outils { background: #fff; border: 2px solid color-mix(in srgb, var(--c) 30%, #fff); border-radius: 20px; padding: 16px; }
+.boite-outils h2 { color: var(--c); font-size: 17px; margin: 0; }
+.outils { margin: 0; display: flex; flex-direction: column; gap: 16px; }
+.outils > div + div { border-top: 2px solid var(--line); padding-top: 16px; }
+.outils dt { font: 700 15px/1.5 var(--m); overflow-wrap: anywhere; }
+.outils dd { margin: 4px 0 0; line-height: 1.5; font-weight: 500; }
+.outils pre { margin: 8px 0 0; }
+.memo .outils { margin: 8px 0 14px; }
+.plies { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 14px; }
+.plies details { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 0 12px; }
+.plies details[open] { padding-bottom: 12px; }
+.rappel .plies summary { min-height: 44px; font: 700 14px/1.4 var(--m); color: var(--ink); overflow-wrap: anywhere; }
+.rappel .plies summary::after { content: "+"; margin-left: auto; font-size: 20px; color: var(--c); } .rappel .plies details[open] summary::after { content: "\2212"; }
+.plies pre { margin: 8px 0 0; }

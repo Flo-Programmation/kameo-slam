@@ -27,6 +27,7 @@ Modes : révision espacée, sprint de 60 secondes, examen blanc sur 20, bac à s
         main.js             point d'entrée
         donnees/            leçons de base, un fichier par thème
           approfondir/      unités avancées
+          boites/           boîte à outils de chaque leçon
           outils.js         fabriques de leçons et sources
           glossaire.js      mots du mémo
         ecrans/             un fichier par écran
@@ -43,6 +44,14 @@ Dans `public/js/donnees/approfondir/`, ajoute un appel à `lecon` dans une unit�
     lecon('s23', 'Titre', ['Idée 1', 'Idée 2'], 'exemple de code', 'Réflexe de pro',
       [q('Question', 'bonne | bonne', 'mauvaise | mauvaise')],
       ordre('Consigne', ['étape 1', 'étape 2', 'étape 3', 'étape 4'], 'Explication'), 'mysql')
+
+Ajoute ensuite sa boîte à outils dans `public/js/donnees/boites/`, avec la même clé :
+
+    s23: [
+      ['nom', 'explication en une ou deux phrases', `mini exemple, différent de la réponse du défi`],
+    ],
+
+Règle : un défi ou un quiz n'utilise rien d'absent du cours. `tests/programme.test.js` bloque chaque fonction, mot clé ou signe sans explication.
 
 Défis possibles : `ordre`, `paires`, `trous`, `pick`, `talk`, `js`, `sql`, `code`.
 
