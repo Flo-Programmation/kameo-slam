@@ -35,7 +35,22 @@ Modes : révision espacée, sprint de 60 secondes, examen blanc sur 20, bac à s
         composants/         mascotte et ses poses, décors, icônes, barres
         noyau/              sauvegarde, sons, effets, quêtes, navigation
     tests/                  contrôles lancés par npm test
-    vercel.json             publie le dossier public
+    api/                    fonctions Vercel : auth, progression, secours
+    serveur/                connexion à la base, comptes, schéma SQL
+    vercel.json             publie public/ et api/
+
+## Comptes et synchronisation
+
+L'app marche sans compte et hors ligne. Avec un compte, la progression part dans Postgres (Neon) :
+
+1. L'appareil enregistre d'abord chez lui, puis envoie après 3 secondes, au retour du réseau ou à la fermeture.
+2. Chaque envoi porte un numéro de version. Si un autre appareil a écrit entre temps, le serveur répond 409 avec sa version.
+3. `public/js/noyau/fusion.js` réunit les deux, puis l'envoi recommence. Le plus grand total d'XP est gardé.
+
+Comptes : Better Auth, mots de passe hachés, cookie HttpOnly, limite d'essais, code de secours à usage unique.
+Variable requise : `DATABASE_URL`, fournie par Vercel. Les tables se préparent à chaque publication (`serveur/schema.sql`).
+
+En local : `DATABASE_URL=postgres://... node serveur/migrer.js`, puis `DATABASE_URL=postgres://... npm run dev`.
 
 ## Ajouter une leçon
 

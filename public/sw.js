@@ -1,6 +1,6 @@
 // Hors ligne : réseau d'abord, copie locale en secours.
 // Change VERSION quand la liste des fichiers change.
-const VERSION = 'kameo-v6';
+const VERSION = 'kameo-v7';
 const FICHIERS = [
   './',
   'css/base.css',
@@ -60,6 +60,7 @@ const FICHIERS = [
   'js/donnees/support.js',
   'js/ecrans/bac.js',
   'js/ecrans/coffre.js',
+  'js/ecrans/compte.js',
   'js/ecrans/entrainer.js',
   'js/ecrans/examen.js',
   'js/ecrans/fiche.js',
@@ -73,9 +74,11 @@ const FICHIERS = [
   'js/ecrans/sprint.js',
   'js/ecrans/themes.js',
   'js/main.js',
+  'js/noyau/compte.js',
   'js/noyau/dom.js',
   'js/noyau/effets.js',
   'js/noyau/etat.js',
+  'js/noyau/fusion.js',
   'js/noyau/quetes.js',
   'js/noyau/reveil.js',
   'js/noyau/routeur.js',
@@ -94,7 +97,8 @@ self.addEventListener('activate', e => e.waitUntil(
 ));
 
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
+  // Les comptes passent toujours par le réseau : rien de personnel dans la copie locale.
+  if (e.request.method !== 'GET' || new URL(e.request.url).pathname.startsWith('/api/')) return;
   e.respondWith(fetch(e.request).then(r => {
     const copie = r.clone();
     caches.open(VERSION).then(c => c.put(e.request, copie)).catch(() => {});

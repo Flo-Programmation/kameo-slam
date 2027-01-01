@@ -1,5 +1,7 @@
 {
-  "buildCommand": "",
-  "installCommand": "",
-  "outputDirectory": "public"
+  "installCommand": "npm ci --omit=dev",
+  "buildCommand": "node serveur/migrer.js",
+  "outputDirectory": "public",
+  "regions": ["fra1"],
+  "rewrites": [{ "source": "/api/auth/:chemin*", "destination": "/api/auth" }]
 }

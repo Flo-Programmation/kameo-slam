@@ -6,6 +6,8 @@ const VIDE = () => ({
   jour: null,        // compteurs du jour pour les quêtes
   trophees: {}, examens: [], record: 0, jokers: 0, stats: { bonnes: 0, total: 0, parfaites: 0 },
   volume: .8, ambiance: false,
+  maj: 0,            // dernier changement sur cet appareil
+  raz: 0,            // dernière remise à zéro : une progression plus ancienne ne revient pas
 });
 
 export const etat = VIDE();
@@ -23,11 +25,19 @@ const decale = n => { const d = new Date(); d.setDate(d.getDate() + n); return d
 
 try { charger(JSON.parse(localStorage.getItem(CLE)) || {}); } catch { /* stockage bloqué */ }
 
+const ecrire = () => { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch { /* stockage bloqué */ } };
+let prevenir = () => {};
+export const surSauvegarde = action => { prevenir = action; };
 export function sauver() {
-  try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch { /* stockage bloqué */ }
+  etat.maj = Date.now();
+  ecrire();
+  prevenir();
 }
+// Progression venue du compte : remplace celle de l'appareil sans relancer un envoi.
+export function adopter(donnees) { charger(donnees); ecrire(); }
+export const vierge = () => VIDE();
 export function remettreAZero() {
-  charger({ mute: etat.mute, volume: etat.volume });
+  charger({ mute: etat.mute, volume: etat.volume, raz: Date.now() });
   sauver();
 }
 
@@ -38,7 +48,7 @@ export function importer(code) {
   if (tete !== 'KAMEO1' || !corps) throw new Error('Ce code ne vient pas de Kaméo.');
   const d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(corps), c => c.charCodeAt(0))));
   if (typeof d.xp !== 'number' || typeof d.done !== 'object' || !Array.isArray(d.days)) throw new Error('Ce code est incomplet.');
-  charger(d);
+  charger({ ...d, raz: Math.max(etat.raz, d.raz || 0) });
   sauver();
 }
 
@@ -80,12 +90,13 @@ export const compter = (nom, n = 1) => { const j = duJour(); j[nom] = (j[nom] ||
 
 /* Révision espacée (boîtes de Leitner) : chaque réussite repousse la carte */
 export const DELAIS = [0, 1, 3, 7, 16, 35, 90];
-export function ajouterCarte(cle) { etat.cartes[cle] ??= { b: 1, j: numeroJour() + 1 }; }
+// m : moment de la dernière réponse, pour choisir entre deux appareils
+export function ajouterCarte(cle) { etat.cartes[cle] ??= { b: 1, j: numeroJour() + 1, m: Date.now() }; }
 export function noterCarte(cle, juste) {
   const c = etat.cartes[cle], auj = numeroJour();
   etat.stats.total++;
   if (juste) { etat.stats.bonnes++; compter('bonnes'); }
-  if (!juste) etat.cartes[cle] = { b: 0, j: auj };
-  else if (c && c.j <= auj) { const b = Math.min(c.b + 1, DELAIS.length - 1); etat.cartes[cle] = { b, j: auj + DELAIS[b] }; }
+  if (!juste) etat.cartes[cle] = { b: 0, j: auj, m: Date.now() };
+  else if (c && c.j <= auj) { const b = Math.min(c.b + 1, DELAIS.length - 1); etat.cartes[cle] = { b, j: auj + DELAIS[b], m: Date.now() }; }
 }
 export const cartesDues = (jour = numeroJour()) => Object.entries(etat.cartes).filter(([, c]) => c.j <= jour).map(([cle]) => cle);

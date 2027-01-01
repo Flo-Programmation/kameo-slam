@@ -1,5 +1,6 @@
 // Point d'entrée : déclare les écrans, ferme l'écran de chargement, affiche le parcours.
 import { toast } from './noyau/dom.js';
+import { demarrerSynchro, statut, surSynchro } from './noyau/compte.js';
 import { etat, utiliserJoker } from './noyau/etat.js';
 import { aller, enregistrer } from './noyau/routeur.js';
 import { veillerAuxTouches } from './noyau/reveil.js';
@@ -16,14 +17,21 @@ import { bac } from './ecrans/bac.js';
 import { quetes } from './ecrans/quetes.js';
 import { memo } from './ecrans/memo.js';
 import { profil } from './ecrans/profil.js';
+import { compte } from './ecrans/compte.js';
 import { lecon } from './ecrans/lecon.js';
 import { fin } from './ecrans/fin.js';
 
-enregistrer({ parcours: id => parcours(typeof id === 'string' ? id : undefined), themes, fiche, entrainer, sprint, examen, bac: () => bac(), quetes, memo, profil, lecon, fin });
+enregistrer({ parcours: id => parcours(typeof id === 'string' ? id : undefined), themes, fiche, entrainer, sprint, examen, bac: () => bac(), quetes, memo, profil, compte, lecon, fin });
 animerKameo();
 veillerAuxTouches();
 const jokerUtilise = utiliserJoker();
 aller('parcours');
+// Une progression arrive d'un autre appareil : l'onglet affiché se met à jour, jamais une leçon en cours.
+surSynchro(recu => {
+  const onglet = document.querySelector('.onglets [aria-current]'), texte = document.getElementById('etatSynchro');
+  if (recu && onglet) { const y = scrollY; aller(onglet.dataset.vers); scrollTo(0, y); } else if (texte) texte.textContent = statut().detail;
+});
+demarrerSynchro();
 
 // Le son attend un premier geste : règle des navigateurs.
 addEventListener('pointerdown', () => { if (etat.ambiance) ambiance(true); }, { once: true });
