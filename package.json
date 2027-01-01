@@ -1,0 +1,10 @@
+{
+  "name": "kameo-slam",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python -m http.server 8000 --directory public",
+    "test": "node tests/lecons.test.js && node tests/fichiers.test.js"
+  },
+  "devDependencies": { "sql.js": "1.10.3" }
+}

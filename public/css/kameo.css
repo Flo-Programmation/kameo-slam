@@ -1,0 +1,18 @@
+/* Mascotte : proportions et animations. */
+.kbox{perspective:600px;display:flex;justify-content:center}
+.kameo{width:240px;max-width:80%;transform-style:preserve-3d;transition:transform .2s;overflow:visible;cursor:pointer}
+.kameo.mini{width:120px;flex:none}
+.kameo .body{animation:breathe 3.2s ease-in-out infinite;transform-origin:140px 178px}
+.kameo .tail{animation:wag 2.6s ease-in-out infinite;transform-origin:82px 140px}
+.kameo .lid{transform:scaleY(0);transform-origin:192px 42px;animation:blink 4.5s infinite}
+.kameo .tongue{transform:scaleX(0);transform-origin:236px 110px}
+.kameo.happy{animation:hop .9s cubic-bezier(.3,1.4,.5,1)}.kameo.happy .tongue{animation:lick .5s .25s}
+.kameo.sad{animation:shake .6s}.kameo.sad .lid{animation:none;transform:scaleY(.45)}
+.kameo.party{animation:spin 1.4s cubic-bezier(.3,1,.4,1),hop .9s 1.4s 3}.kameo.party .tongue{animation:lick .5s 1.5s 3}
+@keyframes breathe{50%{transform:scale(1.03,.965)}}
+@keyframes wag{50%{transform:rotate(-9deg)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+@keyframes lick{40%,60%{transform:scaleX(1)}}
+@keyframes hop{30%{translate:0 -34px;scale:.95 1.08}60%{translate:0 0;scale:1.1 .9}}
+@keyframes shake{20%,60%{translate:-14px 0;rotate:-5deg}40%,80%{translate:14px 0;rotate:5deg}}
+@keyframes spin{from{transform:rotateY(0) scale(.4)}to{transform:rotateY(720deg) scale(1)}}

@@ -1,0 +1,15 @@
+{
+  "name": "Kaméo SLAM",
+  "short_name": "Kaméo",
+  "description": "Entraînement au BTS SIO SLAM : cours, quiz et défis.",
+  "lang": "fr",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    { "src": "img/icones/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "img/icones/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icones/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

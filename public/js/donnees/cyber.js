@@ -1,7 +1,10 @@
-window.THEMES=[];
-window.theme=(id,nom,code,couleur,lecons)=>THEMES.push({id,nom,code,couleur,lecons});
-
-theme('cyber','Cybersécurité','SEC','#B4232A',[
+export default {
+  id: 'cyber',
+  nom: 'Cybersécurité',
+  code: 'SEC',
+  couleur: '#CF2E4C',
+  fonce: '#96182F',
+  lecons: [
 {id:'c1',t:'Les 4 besoins de sécurité (DICP)',c:['On protège une information selon 4 critères : Disponibilité, Intégrité, Confidentialité, Preuve (traçabilité).','Disponibilité : accessible au bon moment. Intégrité : non modifiée sans droit. Confidentialité : lue par les personnes autorisées. Preuve : on sait qui a fait quoi.'],x:'Serveur en panne     -> Disponibilité\nSalaire modifié      -> Intégrité\nFichier client volé  -> Confidentialité\nAucun journal        -> Preuve',r:'Dans une copie, nomme le critère touché avant de proposer une solution.',
 q:[['Un pirate change le prix d\'un article en base. Quel critère est touché ?',['Intégrité','Disponibilité','Preuve'],[0]],['Quelles mesures aident la disponibilité ?',['Serveur redondant','Sauvegarde testée','Masquer le mot de passe à l\'écran'],[0,1]],['Les journaux de connexion servent surtout à',['La preuve','La confidentialité','La compression'],[0]]],
 d:{k:'talk',who:'hoarau',end:'Merci, je sais quoi protéger en premier.',steps:[['Ma boutique en ligne est tombée tout le samedi.','C\'est la disponibilité : on regarde l\'hébergement et la redondance.','C\'est la confidentialité.','Personne n\'a rien lu de secret.','Changez de logo.','Quel rapport ?'],['Et ma liste de clients est partie chez un concurrent.','Confidentialité : on vérifie les droits d\'accès et on chiffre.','Disponibilité.','Le fichier est toujours là, mais d\'autres le lisent.','On supprime la liste.','Je perds mes clients !'],['Je veux savoir qui a fait l\'export.','On active la journalisation, c\'est le critère Preuve.','Devinez.','Ce n\'est pas sérieux.','On redémarre le PC.','Ça efface plutôt les traces.']]}},
@@ -113,4 +116,5 @@ d:{k:'js',e:'Pseudonymise : écris masque(email) qui garde la 1re lettre puis **
   const [nom, domaine] = email.split('@')
   return nom[0] + '***@' + domaine
 }`,h:['split coupe le texte sur le @.','nom[0] donne la 1re lettre.','Recolle avec +.']}}
-]);
+  ],
+};

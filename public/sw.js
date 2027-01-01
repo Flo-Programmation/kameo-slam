@@ -1,0 +1,71 @@
+// Hors ligne : réseau d'abord, copie locale en secours.
+// Change VERSION quand la liste des fichiers change.
+const VERSION = 'kameo-v2';
+const FICHIERS = [
+  './',
+  'css/base.css',
+  'css/composants.css',
+  'css/kameo.css',
+  'css/lecon.css',
+  'css/parcours.css',
+  'img/icones/icon-192.png',
+  'img/icones/icon.svg',
+  'img/personnages/hoarau.svg',
+  'img/personnages/payet-inquiete.svg',
+  'img/personnages/payet.svg',
+  'img/personnages/sarah.svg',
+  'index.html',
+  'js/composants/barres.js',
+  'js/composants/cadre.js',
+  'js/composants/icones.js',
+  'js/composants/kameo.js',
+  'js/defis/dialogue.js',
+  'js/defis/editeur.js',
+  'js/defis/index.js',
+  'js/defis/journaux.js',
+  'js/defis/moteur-js.js',
+  'js/defis/moteur-sql.js',
+  'js/defis/regles.js',
+  'js/donnees/cyber.js',
+  'js/donnees/frontend.js',
+  'js/donnees/index.js',
+  'js/donnees/java.js',
+  'js/donnees/kotlin.js',
+  'js/donnees/php.js',
+  'js/donnees/sql.js',
+  'js/donnees/support.js',
+  'js/ecrans/fiche.js',
+  'js/ecrans/fin.js',
+  'js/ecrans/lecon.js',
+  'js/ecrans/parcours.js',
+  'js/ecrans/profil.js',
+  'js/ecrans/quiz.js',
+  'js/ecrans/reviser.js',
+  'js/ecrans/themes.js',
+  'js/main.js',
+  'js/noyau/dom.js',
+  'js/noyau/effets.js',
+  'js/noyau/etat.js',
+  'js/noyau/routeur.js',
+  'js/noyau/sons.js',
+  'manifest.webmanifest',
+  'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-asm.js',
+];
+
+self.addEventListener('install', e => {
+  self.skipWaiting();
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FICHIERS)));
+});
+
+self.addEventListener('activate', e => e.waitUntil(
+  caches.keys().then(noms => Promise.all(noms.filter(n => n !== VERSION).map(n => caches.delete(n)))),
+));
+
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(fetch(e.request).then(r => {
+    const copie = r.clone();
+    caches.open(VERSION).then(c => c.put(e.request, copie)).catch(() => {});
+    return r;
+  }).catch(() => caches.match(e.request)));
+});

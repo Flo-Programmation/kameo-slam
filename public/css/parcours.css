@@ -1,0 +1,41 @@
+/* Chemin de leçons. --c et --cd : couleurs du thème, --x : décalage de la pastille. */
+.contenu.parcours { padding-top: 0; }
+.parcours section { padding-bottom: 36px; }
+.banniere { position: sticky; top: calc(60px + var(--haut)); z-index: 3; display: flex; background: var(--c); color: #fff; border-radius: 18px; box-shadow: 0 5px 0 var(--cd); }
+.banniere::before { content: ""; position: absolute; z-index: -1; inset: -4px 0 50%; background: var(--bg); }
+.banniere::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 18px; background: var(--c); }
+.intitule { flex: 1; min-width: 0; padding: 12px 16px 13px; }
+.intitule small { color: #fff; opacity: .9; font-weight: 800; }
+.banniere button { border: 0; border-left: 2px solid var(--cd); border-radius: 0 18px 18px 0; background: none; box-shadow: none; color: #fff; padding: 0 20px; }
+.banniere button:active { transform: none; background: var(--cd); }
+.banniere .ico { width: 30px; height: 30px; }
+
+.chemin { display: flex; flex-direction: column; align-items: center; gap: 24px; padding-top: 52px; }
+.etape { position: relative; width: 100%; display: flex; justify-content: center; }
+.place { position: relative; translate: var(--x) 0; }
+.pastille { position: relative; width: 76px; height: 68px; border: 0; border-radius: 50%; padding: 0; display: grid; place-items: center; background: linear-gradient(118deg, transparent 32%, #ffffff3d 32% 46%, transparent 46% 54%, #ffffff3d 54% 60%, transparent 60%) var(--c); box-shadow: 0 9px 0 var(--cd); color: #fff; }
+.pastille:active:not(:disabled) { transform: translateY(8px); box-shadow: 0 1px 0 var(--cd); }
+.pastille > .ico { width: 34px; height: 34px; }
+.pastille.fermee { background: #E6E2F0; box-shadow: 0 9px 0 #CBC5DB; color: #A39CB8; }
+.valide { position: absolute; right: -6px; bottom: -12px; width: 30px; height: 30px; border-radius: 50%; border: 3px solid #fff; background: var(--gold); color: var(--ink); display: grid; place-items: center; }
+.valide .ico { width: 16px; height: 16px; }
+
+.ici { margin-bottom: 18px; }
+.etape:not(:first-child) > .ici { margin-top: 64px; }
+.anneau { position: absolute; width: 116px; height: 116px; left: -20px; top: -19px; pointer-events: none; }
+.anneau circle { fill: none; stroke: var(--line); stroke-width: 9; stroke-linecap: round; } .anneau .plein { stroke: var(--gold); }
+.commencer { position: absolute; z-index: 2; left: 50%; bottom: calc(100% + 14px); translate: -50% 0; background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 7px 14px; color: var(--c); font-weight: 900; animation: appel 1.4s ease-in-out infinite; }
+.commencer::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 12px; height: 12px; background: #fff; border: solid var(--line); border-width: 0 2px 2px 0; transform: translateX(-50%) rotate(45deg); }
+@keyframes appel { 50% { transform: translateY(-7px); } }
+
+.ami { position: absolute; left: 50%; top: 50%; translate: calc(-50% + var(--cote) * 108px) -50%; }
+.ami .kameo { width: 132px; max-width: none; }
+.boite { border: 0; background: none; box-shadow: none; padding: 0; }
+.coffre { width: 84px; display: block; } .boite.fermee .coffre { filter: grayscale(1) brightness(1.35); opacity: .6; }
+.boite.pret { animation: appel 1s ease-in-out infinite; }
+
+.carte { position: absolute; z-index: 4; top: calc(100% + 24px); left: 50%; width: min(330px, 100%); margin-left: calc(min(330px, 100%) / -2); background: var(--c); color: #fff; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; scroll-margin-bottom: 110px; animation: pop .25s cubic-bezier(.3, 1.5, .5, 1); }
+.carte::before { content: ""; position: absolute; top: -8px; left: calc(50% + var(--x)); width: 18px; height: 18px; margin-left: -9px; background: inherit; transform: rotate(45deg); border-radius: 4px; }
+.carte button { color: var(--c); border: 0; box-shadow: 0 4px 0 var(--cd); font-weight: 900; }
+.carte.grise { background: #EFECF6; color: var(--ink); }
+section:last-child { padding-bottom: 160px; }

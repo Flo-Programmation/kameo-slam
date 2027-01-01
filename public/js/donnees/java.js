@@ -1,0 +1,23 @@
+const code=(lang,e,start,must,sol,h,ban=[])=>({k:'code',lang,e,start,must,ban,sol,h});
+
+export default {
+  id: 'java',
+  nom: 'Java',
+  code: 'JAVA',
+  couleur: '#A65328',
+  fonce: '#743414',
+  lecons: [
+{id:'j1',t:'Classes et objets',c:['Java est typé. Une classe a des attributs, un constructeur et des méthodes. new construit un objet.'],x:'public class Client {\n    private String nom;\n    public Client(String nom) { this.nom = nom; }\n    public String getNom() { return nom; }\n}',r:'Compare deux textes avec equals, pas avec ==.',
+q:[['Pour comparer deux String',['equals','==','='],[0]],['new sert à',['Instancier','Supprimer','Importer'],[0]],['Types primitifs',['int','boolean','String'],[0,1]]],
+d:code('Java','Écris la classe Livre : attribut privé titre, constructeur, getTitre().','public class Livre {\n\n}',[[/private\s+String\s+titre/,'Attribut privé String titre'],[/public\s+Livre\s*\(\s*String\s+\w+\s*\)/,'Constructeur avec un String'],[/this\.titre\s*=/,'Range la valeur dans this.titre'],[/public\s+String\s+getTitre\s*\(\s*\)/,'Méthode getTitre']],'public class Livre {\n    private String titre;\n    public Livre(String titre) { this.titre = titre; }\n    public String getTitre() { return titre; }\n}',['Le constructeur porte le nom de la classe.','this.titre désigne l\'attribut.','getTitre renvoie un String.'])},
+{id:'j2',t:'Héritage et polymorphisme',c:['extends reprend une classe, @Override redéfinit une méthode. Une interface liste des méthodes à écrire.'],x:'class Animal { String cri() { return "..."; } }\nclass Chien extends Animal {\n    @Override String cri() { return "Ouaf"; }\n}',r:'Le polymorphisme choisit la méthode selon l\'objet réel.',
+q:[['Mot clé pour hériter',['extends','implements','import'],[0]],['Animal a = new Chien(); a.cri() donne',['Ouaf','...','Une erreur'],[0]],['Une classe Java peut',['Hériter d\'une classe','Implémenter plusieurs interfaces','Hériter de deux classes'],[0,1]]],
+d:code('Java','Écris Admin qui hérite de User et redéfinit role() pour renvoyer "admin".','class User {\n    String role() { return "user"; }\n}\n\n',[[/class\s+Admin\s+extends\s+User/,'Admin hérite de User'],[/@Override/,'Marque la redéfinition'],[/return\s+"admin"/,'Renvoie "admin"']],'class User {\n    String role() { return "user"; }\n}\n\nclass Admin extends User {\n    @Override\n    String role() { return "admin"; }\n}',['class B extends A','@Override au dessus de la méthode.','Même signature : String role().'])},
+{id:'j3',t:'Collections et boucles',c:['ArrayList est une liste qui grandit. HashMap associe une clé à une valeur.'],x:'List<Integer> notes = new ArrayList<>();\nnotes.add(15);\nfor (int n : notes) {\n    System.out.println(n);\n}',r:'Déclare avec l\'interface List, instancie avec ArrayList.',
+q:[['Taille d\'une liste',['size()','length','count'],[0]],['HashMap stocke',['Des paires clé valeur','Un seul entier','Des fichiers'],[0]],['Ajout dans une liste',['add','push','put'],[0]]],
+d:code('Java','Écris somme(List<Integer> notes) qui renvoie le total avec une boucle for.','int somme(List<Integer> notes) {\n\n}',[[/int\s+total\s*=\s*0|int\s+\w+\s*=\s*0/,'Pars de 0'],[/for\s*\(\s*(int|Integer)\s+\w+\s*:\s*notes\s*\)/,'Parcours notes avec for'],[/\+=|=\s*\w+\s*\+/,'Additionne'],[/return\s+\w+/,'Renvoie le total']],'int somme(List<Integer> notes) {\n    int total = 0;\n    for (int n : notes) {\n        total += n;\n    }\n    return total;\n}',['Une variable total à 0.','for (int n : notes)','total += n'])},
+{id:'j4',t:'Exceptions',c:['try protège un bloc, catch traite l\'erreur, finally s\'exécute dans tous les cas.'],x:'try {\n    int x = Integer.parseInt(saisie);\n} catch (NumberFormatException e) {\n    System.out.println("Nombre invalide");\n}',r:'Attrape une exception précise, pas tout.',
+q:[['finally s\'exécute',['Dans tous les cas usuels','En cas d\'erreur seulement','Jamais'],[0]],['Integer.parseInt("abc") lève',['NumberFormatException','IOException','Rien'],[0]],['Un catch vide',['Cache les erreurs','Complique le débogage','Corrige le bogue'],[0,1]]],
+d:code('Java','Écris lire(String s) qui renvoie le nombre, ou 0 si la saisie est invalide.','int lire(String s) {\n\n}',[[/try\s*\{/,'Ouvre un try'],[/Integer\.parseInt\s*\(\s*s\s*\)/,'Convertis s'],[/catch\s*\(\s*NumberFormatException\s+\w+\s*\)/,'Attrape NumberFormatException'],[/return\s+0/,'Renvoie 0 en cas d\'erreur']],'int lire(String s) {\n    try {\n        return Integer.parseInt(s);\n    } catch (NumberFormatException e) {\n        return 0;\n    }\n}',['parseInt est dans Integer.','L\'exception est NumberFormatException.','return dans le try et dans le catch.'])}
+  ],
+};

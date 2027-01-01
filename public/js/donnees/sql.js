@@ -1,10 +1,16 @@
-(()=>{
 const base=`CREATE TABLE client(id INTEGER PRIMARY KEY, nom TEXT, ville TEXT);
 CREATE TABLE commande(id INTEGER PRIMARY KEY, client_id INTEGER REFERENCES client(id), total REAL, jour TEXT);
 INSERT INTO client VALUES(1,'Payet','Saint Denis'),(2,'Hoarau','Saint Pierre'),(3,'Grondin','Saint Denis');
 INSERT INTO commande VALUES(1,1,120,'2026-03-02'),(2,1,80,'2026-11-15'),(3,2,45,'2026-12-20');`;
 const sql=(e,sol,h,o={})=>Object.assign({k:'sql',e,setup:base,start:'-- écris ta requête ici\n',sol,h},o);
-theme('sql','Bases de données et SQL','SQL','#4C38B0',[
+
+export default {
+  id: 'sql',
+  nom: 'Bases de données et SQL',
+  code: 'SQL',
+  couleur: '#6C55E0',
+  fonce: '#4C38B0',
+  lecons: [
 {id:'s1',t:'Modélisation : MCD vers relationnel',c:['Une entité devient une table avec une clé primaire. Une association 1,n place une clé étrangère du côté 1,1.','Une association n,n devient une table avec les deux clés.'],x:'CLIENT (1,n) passe (1,1) COMMANDE\n=> commande(id, ..., #client_id)\n\nETUDIANT (0,n) suit (0,n) COURS\n=> suit(#etudiant_id, #cours_id)',r:'Lis les cardinalités avant d\'écrire les tables.',
 q:[['Une commande a un client, un client a des commandes. La clé étrangère va dans',['commande','client','les deux'],[0]],['Une association n,n donne',['Une table de liaison','Une colonne liste','Rien'],[0]],['Une clé primaire est',['Unique','Non nulle','Modifiable en double'],[0,1]]],
 d:{k:'sql',e:'Un livre a plusieurs auteurs et un auteur plusieurs livres. Les tables livre et auteur existent. Écris la table ecrit (livre_id, auteur_id) avec sa clé primaire composée et ses 2 clés étrangères.',setup:'CREATE TABLE livre(id INTEGER PRIMARY KEY); CREATE TABLE auteur(id INTEGER PRIMARY KEY);',start:'CREATE TABLE ecrit(\n  \n);',sol:'CREATE TABLE ecrit(livre_id INTEGER REFERENCES livre(id), auteur_id INTEGER REFERENCES auteur(id), PRIMARY KEY(livre_id, auteur_id));',check:"SELECT name, pk>0 FROM pragma_table_info('ecrit') ORDER BY name; SELECT \"table\", \"from\" FROM pragma_foreign_key_list('ecrit') ORDER BY 1",h:['La clé primaire porte sur les deux colonnes.','PRIMARY KEY(a, b) se met en fin de table.','REFERENCES livre(id) déclare une clé étrangère.']}},
@@ -34,5 +40,5 @@ d:sql('Écris un trigger histo : après une suppression dans commande, ajoute l\
 {id:'s8',t:'Manipuler les dates',c:['Les sujets testent souvent les dates. En SQLite : date, strftime, julianday. En MySQL : NOW, YEAR, DATEDIFF, DATE_ADD.'],x:"SELECT strftime('%Y', jour) FROM commande;\nSELECT date('2026-12-20', '+30 days');\n-- MySQL\nSELECT DATEDIFF(NOW(), jour) FROM commande;",r:'Stocke les dates au format AAAA-MM-JJ.',
 q:[['En MySQL, l\'écart en jours se calcule avec',['DATEDIFF','SUM','CONCAT'],[0]],["date('2026-01-31','+1 day') donne",['2026-02-01','2026-01-32','2025-01-31'],[0]],['Pourquoi AAAA-MM-JJ ?',['Le tri texte suit le temps','Format sans ambiguïté','Il prend 1 octet'],[0,1]]],
 d:sql('Un trigger garantie : après un INSERT dans commande, ajoute (id, jour + 30 jours) dans echeance(commande_id, fin).',"CREATE TRIGGER garantie AFTER INSERT ON commande BEGIN INSERT INTO echeance VALUES(NEW.id, date(NEW.jour,'+30 days')); END;",['AFTER INSERT ON commande','date(NEW.jour, ...) calcule la date de fin.',"'+30 days'"],{setup:base+'CREATE TABLE echeance(commande_id INTEGER, fin TEXT);',start:'CREATE TRIGGER garantie\n',check:"INSERT INTO commande VALUES(9,3,10,'2026-12-15'); SELECT * FROM echeance"})}
-]);
-})();
+  ],
+};
