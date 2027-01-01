@@ -1,29 +1,33 @@
 /* Chemin de leçons. --c et --cd : couleurs du thème, --x : décalage de la pastille. */
 .contenu.parcours { padding-top: 0; }
-.parcours section { padding-bottom: 36px; }
+.parcours section { --t: color-mix(in srgb, var(--c) 7%, #fff); position: relative; isolation: isolate; padding-bottom: 70px; }
+.parcours section::before { content: ""; position: absolute; z-index: -2; inset: 0 calc(50% - 50vw); background: var(--t); }
+.parcours section:first-of-type::before { inset-block-start: -60px; }
+.vaguelette { position: absolute; z-index: -2; left: calc(50% - 50vw); width: 100vw; height: 40px; top: -39px; color: var(--t); fill: currentColor; } section:first-of-type .vaguelette { display: none; }
 .banniere { position: sticky; top: calc(60px + var(--haut)); z-index: 3; display: flex; background: var(--c); color: #fff; border-radius: 18px; box-shadow: 0 5px 0 var(--cd); }
-.banniere::before { content: ""; position: absolute; z-index: -1; inset: -4px 0 50%; background: var(--bg); }
+.banniere::before { content: ""; position: absolute; z-index: -1; inset: -14px -8px 50%; background: var(--t); }
 .banniere::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 18px; background: var(--c); }
 .intitule { flex: 1; min-width: 0; padding: 12px 16px 13px; }
 .intitule small { color: #fff; opacity: .9; font-weight: 800; }
+.jauge { height: 6px; margin-top: 7px; border-radius: 4px; background: #00000038; overflow: hidden; } .jauge i { display: block; height: 100%; border-radius: 4px; background: #fff; }
 .banniere button { border: 0; border-left: 2px solid var(--cd); border-radius: 0 18px 18px 0; background: none; box-shadow: none; color: #fff; padding: 0 20px; }
 .banniere button:active { transform: none; background: var(--cd); }
 .banniere .ico { width: 30px; height: 30px; }
 
-.chemin { display: flex; flex-direction: column; align-items: center; gap: 24px; padding-top: 66px; }
+.chemin { position: relative; display: flex; flex-direction: column; align-items: center; gap: 24px; padding-top: 30px; }
 .etape { position: relative; width: 100%; display: flex; justify-content: center; }
 .place { position: relative; translate: var(--x) 0; }
 .pastille { position: relative; width: 76px; height: 68px; border: 0; border-radius: 50%; padding: 0; display: grid; place-items: center; background: linear-gradient(118deg, transparent 32%, #ffffff3d 32% 46%, transparent 46% 54%, #ffffff3d 54% 60%, transparent 60%) var(--c); box-shadow: 0 9px 0 var(--cd); color: #fff; }
 .pastille:active:not(:disabled) { transform: translateY(8px); box-shadow: 0 1px 0 var(--cd); }
 .pastille > .ico { width: 34px; height: 34px; }
-.pastille.fermee { background: #E6E2F0; box-shadow: 0 9px 0 #CBC5DB; color: #A39CB8; }
+.pastille.fermee { background: color-mix(in srgb, var(--c) 9%, #E4E1EC); box-shadow: 0 9px 0 color-mix(in srgb, var(--c) 14%, #C9C4D8); color: color-mix(in srgb, var(--c) 18%, #9F99B3); }
 .valide { position: absolute; right: -6px; bottom: -12px; width: 30px; height: 30px; border-radius: 50%; border: 3px solid #fff; background: var(--gold); color: var(--ink); display: grid; place-items: center; }
 .valide .ico { width: 16px; height: 16px; }
 
 .ici { margin-bottom: 18px; }
-.etape:not(:first-child) > .ici { margin-top: 64px; }
+.etape > .ici { margin-top: 64px; }
 .anneau { position: absolute; width: 116px; height: 116px; left: -20px; top: -19px; pointer-events: none; }
-.anneau circle { fill: none; stroke: var(--line); stroke-width: 9; stroke-linecap: round; } .anneau .plein { stroke: var(--gold); }
+.anneau circle { fill: none; stroke: color-mix(in srgb, var(--c) 18%, #fff); stroke-width: 9; stroke-linecap: round; } .anneau .plein { stroke: var(--gold); }
 .commencer { position: absolute; z-index: 2; left: 50%; bottom: calc(100% + 14px); translate: -50% 0; background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 7px 14px; color: var(--c); font-weight: 900; animation: appel 1.4s ease-in-out infinite; }
 .commencer::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 12px; height: 12px; background: #fff; border: solid var(--line); border-width: 0 2px 2px 0; transform: translateX(-50%) rotate(45deg); }
 @keyframes appel { 50% { transform: translateY(-7px); } }
@@ -38,4 +42,35 @@
 .carte::before { content: ""; position: absolute; top: -8px; left: calc(50% + var(--x)); width: 18px; height: 18px; margin-left: -9px; background: inherit; transform: rotate(45deg); border-radius: 4px; }
 .carte button { color: var(--c); border: 0; box-shadow: 0 4px 0 var(--cd); font-weight: 900; }
 .carte.grise { background: #EFECF6; color: var(--ink); }
-section:last-child { padding-bottom: 160px; }
+section:last-of-type { padding-bottom: 200px; } section:last-of-type::before { bottom: -120px; }
+
+.parcours section:has(.carte) { z-index: 4; }
+
+/* sentier */
+.trace { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible; pointer-events: none; }
+.trace path { fill: none; stroke-linecap: round; } .trace .tout { stroke: color-mix(in srgb, var(--c) 20%, #fff); stroke-width: 7; stroke-dasharray: 1 15; } .trace .fait { stroke: color-mix(in srgb, var(--c) 45%, #fff); stroke-width: 9; }
+.luciole { fill: var(--gold); stroke: #fff; stroke-width: 2; filter: drop-shadow(0 0 7px var(--gold)); }
+.unite { align-self: stretch; display: flex; align-items: center; justify-content: center; gap: 12px; text-align: center; margin-block: 14px 0; position: relative; }
+.unite span { font-weight: 900; font-size: 17px; color: var(--cd); background: #fff; border: 2px solid color-mix(in srgb, var(--c) 22%, #fff); border-radius: 14px; padding: 7px 16px; } .unite small { background: var(--t); padding: 0 4px; color: var(--cd); }
+
+/* vie du parcours : rebond à l'arrivée, pause hors de l'écran */
+.etape.vu > .place, .etape.vu > .boite { animation: surgit .55s cubic-bezier(.2, 1.6, .4, 1) backwards; }
+.etape.vu > .ami { animation: glisseAmi .6s cubic-bezier(.2, 1.3, .4, 1) backwards; } .etape.vu > .objet { animation: glisseAmi .7s cubic-bezier(.2, 1.3, .4, 1) backwards; }
+@keyframes surgit { from { scale: .3; opacity: 0; rotate: -14deg; } } @keyframes glisseAmi { from { opacity: 0; transform: translateX(calc(var(--cote) * 90px)) rotate(calc(var(--cote) * 18deg)); } }
+.dehors, .dehors * { animation-play-state: paused !important; }
+.objet { position: absolute; left: 50%; top: 50%; translate: calc(-50% + var(--cote) * 122px) -50%; cursor: pointer; } .objet .decor { width: 66px; display: block; animation: flotte 4s ease-in-out infinite; } @keyframes flotte { 50% { transform: translateY(-9px) rotate(5deg); } }
+.pastille.faite::before, .pastille.ouverte::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(118deg, transparent 40%, #ffffff8c 50%, transparent 60%) -120px 0 / 240px 100% no-repeat; animation: reflet 5s ease-in-out infinite; }
+@keyframes reflet { 0%, 70% { background-position: -160px 0; } 100% { background-position: 130px 0; } }
+.halo { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -34px 0 0 -38px; border-radius: 50%; border: 4px solid var(--c); animation: halo 2s ease-out infinite; pointer-events: none; } @keyframes halo { from { opacity: .6; transform: scale(1); } to { opacity: 0; transform: scale(2.1); } }
+.anneau { animation: respire 2s ease-in-out infinite; } @keyframes respire { 50% { transform: scale(1.06); } }
+#retourner { position: fixed; z-index: 7; right: max(18px, calc(50% - 290px)); bottom: calc(104px + var(--bas)); width: 54px; height: 54px; padding: 0; display: grid; place-items: center; color: var(--main); opacity: 0; visibility: hidden; transform: translateY(20px); transition: opacity .25s, transform .25s, visibility .25s; } #retourner.montre { opacity: 1; visibility: visible; transform: none; }
+@media (min-width: 900px) { #retourner { bottom: 30px; right: max(30px, calc(50% - 400px)); } }
+
+/* ouverture d'un coffre */
+.scene { position: fixed; inset: 0; z-index: 15; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 24px; background: radial-gradient(circle at 50% 42%, #7C66EE, #3B2A9A 75%); color: #fff; overflow: hidden; animation: fondu .2s; text-align: center; }
+.scene .gros .coffre { width: 210px; } .scene > * { position: relative; } .scene .btn { max-width: 340px; background: var(--gold); border-color: var(--gold); color: var(--ink); box-shadow: 0 4px 0 var(--goldd); }
+.scene.tremble .gros { animation: tremble .12s linear infinite; } @keyframes tremble { 25% { transform: translate(-5px, 2px) rotate(-4deg); } 75% { transform: translate(5px, -2px) rotate(4deg); } }
+.scene.ouvert .gros { animation: bondit .6s cubic-bezier(.2, 1.8, .4, 1); } @keyframes bondit { from { transform: scale(.7, 1.3); } }
+.butin { display: flex; gap: 16px; } .butin div { background: #fff; color: var(--ink); border-radius: 20px; padding: 14px 20px; display: flex; flex-direction: column; align-items: center; animation: jaillit .6s cubic-bezier(.2, 1.5, .4, 1) backwards; } .butin div + div { animation-delay: .15s; } .butin b { font-size: 26px; font-weight: 900; } .butin .ico { width: 40px; height: 40px; }
+@keyframes jaillit { from { transform: translateY(-150px) scale(.1) rotate(-60deg); opacity: 0; } } .annonce { font-size: 20px; font-weight: 900; }
+.rayons { position: absolute !important; left: 50%; top: 42%; width: 180vmax; height: 180vmax; margin: -90vmax 0 0 -90vmax; background: repeating-conic-gradient(#ffffff1c 0 9deg, transparent 9deg 20deg); animation: tourne 40s linear infinite; pointer-events: none; -webkit-mask: radial-gradient(#000, transparent 55%); mask: radial-gradient(#000, transparent 55%); }

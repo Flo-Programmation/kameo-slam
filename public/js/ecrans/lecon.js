@@ -1,13 +1,17 @@
 // Enchaîne cours, quiz et défi, et reprend à l'étape atteinte.
-import { clic, esc, peindre } from '../noyau/dom.js';
-import { etat, sauver } from '../noyau/etat.js';
+import { $, $$, app, clic, esc, peindre } from '../noyau/dom.js';
+import { ajouterCarte, compter, etat, sauver } from '../noyau/etat.js';
 import { son } from '../noyau/sons.js';
 import { aller } from '../noyau/routeur.js';
+import { ICONES } from '../composants/icones.js';
 import { bulleKameo, cadre } from '../composants/cadre.js';
+import { colorer } from '../composants/couleurs-code.js';
+import { SOURCES } from '../donnees/outils.js';
 import { defi } from '../defis/index.js';
 import { quiz } from './quiz.js';
 
-const quitter = () => aller('parcours');
+const quitter = () => { son('passe'); aller('parcours'); };
+const SOURCE_THEME = { cyber: 'anssi', sql: 'mysql', web: 'mdn', php: 'php', java: 'java', kt: 'kotlin', it: 'rncp' };
 
 function avancer(lecon, etape) {
   if (etat.done[lecon.id]) return;
@@ -20,14 +24,29 @@ export function lecon(theme, l) {
   [cours, lancerQuiz, lancerDefi][etape](theme, l);
 }
 
+// Le cours se dévoile bloc par bloc.
 function cours(theme, l) {
-  peindre(cadre({
-    avance: 6,
-    corps: `<small class="surtitre" style="color:${theme.couleur}">Cours rapide</small><h1>${esc(l.t)}</h1>${l.c.map(p => `<p>${esc(p)}</p>`).join('')}<pre>${esc(l.x)}</pre>${bulleKameo(theme.id, `<b>Réflexe de pro :</b> ${esc(l.r)}`)}`,
-    pied: '<button class="btn" id="go">Passer au quiz</button>',
-  }));
+  const [nom, url] = SOURCES[l.s || SOURCE_THEME[theme.id]];
+  const blocs = [
+    ...l.c.map((p, i) => `<div class="bloc idee"><span class="numero" style="background:${theme.couleur}">${i + 1}</span><p>${esc(p)}</p></div>`),
+    `<div class="bloc"><pre class="exemple" style="--c:${theme.couleur}">${colorer(l.x)}</pre></div>`,
+    `<div class="bloc">${bulleKameo(theme.id, `<b>Réflexe de pro :</b> ${esc(l.r)}`, 'lit')}<a class="source" href="${url}" target="_blank" rel="noopener">${ICONES.lien} ${esc(nom)}</a></div>`,
+  ];
+  peindre(cadre({ avance: 4, corps: `<small class="surtitre" style="color:${theme.couleur}">Cours rapide</small><h1>${esc(l.t)}</h1>${blocs.join('')}`, pied: '<button class="btn" id="go">Continuer</button>' }));
   clic('#quit', quitter);
-  clic('#go', () => { son('tap'); avancer(l, 1); lancerQuiz(theme, l); });
+  const tous = $$('.bloc', app);
+  let vus = 1;
+  tous.slice(1).forEach(b => { b.hidden = true; });
+  clic('#go', () => {
+    if (vus === tous.length) { son('passe'); avancer(l, 1); return lancerQuiz(theme, l); }
+    const b = tous[vus++];
+    b.hidden = false;
+    b.classList.add('arrive');
+    son(vus === tous.length ? 'page' : 'choix', vus);
+    b.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    $('.bar i').style.width = `${4 + vus / tous.length * 11}%`;
+    if (vus === tous.length) $('#go').textContent = 'Passer au quiz';
+  });
 }
 
 function lancerQuiz(theme, l) {
@@ -44,7 +63,9 @@ function lancerDefi(theme, l) {
       const nouvelle = !etat.done[l.id];
       etat.done[l.id] = 1;
       delete etat.etapes[l.id];
-      aller('fin', { xp: nouvelle ? 20 + xp : 5, titre: 'Leçon réussie', skin: theme.id, apres: quitter });
+      compter('lecons');
+      l.q.forEach((_, i) => ajouterCarte(`${l.id}:${i}`));
+      aller('fin', { xp: nouvelle ? 20 + xp : 5, titre: 'Leçon réussie', skin: theme.id, apres: () => aller('parcours') });
     },
   });
 }

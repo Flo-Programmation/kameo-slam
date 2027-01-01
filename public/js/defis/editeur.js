@@ -1,6 +1,7 @@
 // Terminal de code : énoncé, éditeur, indices qui coûtent de l'XP.
 import { $, $$, app, clic, esc, peindre } from '../noyau/dom.js';
 import { son, vibrer } from '../noyau/sons.js';
+import { confettis } from '../noyau/effets.js';
 import { humeur } from '../composants/kameo.js';
 import { boutonContinuer, bulleKameo, cadre, effacerVerdict, verdict } from '../composants/cadre.js';
 import { corrigerSQL } from './moteur-sql.js';
@@ -22,13 +23,27 @@ async function corriger(d, code) {
   return { gagne: r.gagne, sortie: r.gagne ? `<p>Une solution possible :</p><pre>${esc(d.sol)}</pre>` : '', message: r.gagne ? '<b>Tout y est.</b>' : `<b>Il reste ${n} point${n > 1 ? 's' : ''}.</b> ${esc(r.manques[0])}.` };
 }
 
+// Confort de frappe : tabulation, retour à la ligne aligné, son des touches
+export function brancherEditeur(zone) {
+  zone.addEventListener('keydown', e => {
+    if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); zone.setRangeText('  ', zone.selectionStart, zone.selectionEnd, 'end'); }
+    if (e.key === 'Escape') zone.blur();
+    if (e.key === 'Enter') {
+      if (e.ctrlKey || e.metaKey) { e.preventDefault(); return $('#run')?.click(); }
+      const ligne = zone.value.slice(0, zone.selectionStart).split('\n').pop(), retrait = ligne.match(/^\s*/)[0] + (/[{([]\s*$/.test(ligne) ? '  ' : '');
+      if (retrait) { e.preventDefault(); zone.setRangeText(`\n${retrait}`, zone.selectionStart, zone.selectionEnd, 'end'); }
+    }
+    son('frappe');
+  });
+}
+
 export function editeur(theme, d, { quitter, reussi }) {
   let indices = 0, solution = false;
   const gain = () => solution ? 0 : 50 - indices * 10;
   const langage = { sql: 'SQL', js: 'JavaScript' }[d.k] || d.lang;
   peindre(cadre({
     avance: 75, info: '<span class="gain" id="gain">50 XP</span>',
-    corps: `<h1>Défi ${esc(langage)}</h1>${bulleKameo(theme.id, esc(d.e))}
+    corps: `<h1>Défi ${esc(langage)}</h1>${bulleKameo(theme.id, esc(d.e), 'code')}
       ${d.k === 'js' ? `<div class="tests mono">${d.tests.map(([x, v]) => `<div>${esc(x)} → ${esc(JSON.stringify(v))}</div>`).join('')}</div>` : ''}
       <div class="terminal"><label for="code">${esc(langage)}</label><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off">${esc(d.start)}</textarea>
       <div class="touches">${TOUCHES.map(k => `<button data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div></div>
@@ -38,8 +53,9 @@ export function editeur(theme, d, { quitter, reussi }) {
   }));
   clic('#quit', quitter);
   const zone = $('#code');
-  $$('[data-k]', app).forEach(b => { b.onclick = () => { zone.setRangeText(b.dataset.k, zone.selectionStart, zone.selectionEnd, 'end'); zone.focus(); }; });
-  zone.oninput = effacerVerdict;
+  $$('[data-k]', app).forEach(b => { b.onclick = () => { zone.setRangeText(b.dataset.k, zone.selectionStart, zone.selectionEnd, 'end'); zone.focus(); son('frappe'); }; });
+  zone.addEventListener('input', effacerVerdict);
+  brancherEditeur(zone);
 
   clic('#hint', () => {
     son('indice');
@@ -59,15 +75,16 @@ export function editeur(theme, d, { quitter, reussi }) {
   clic('#run', async () => {
     const bouton = $('#run'), sortie = $('#sortie');
     bouton.disabled = true;
+    son('execute');
     let r;
     try { r = await corriger(d, zone.value); } catch (e) { r = { gagne: false, sortie: '', message: `<b>Erreur :</b> <span class="mono">${esc(e.message)}</span>` }; }
     if (!sortie.isConnected) return;
     bouton.disabled = false;
     sortie.innerHTML = r.sortie;
     verdict(r.gagne, r.message);
-    son(r.gagne ? 'ok' : 'ko');
+    son(r.gagne ? 'ok' : 'ko', 3);
     vibrer(r.gagne ? 30 : [60, 40, 60]);
     humeur(r.gagne ? 'happy' : 'sad');
-    if (r.gagne) { zone.readOnly = true; boutonContinuer(() => reussi(gain())); }
+    if (r.gagne) { confettis(40); zone.readOnly = true; boutonContinuer(() => reussi(gain())); }
   });
 }

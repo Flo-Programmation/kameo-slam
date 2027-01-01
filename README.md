@@ -8,33 +8,45 @@ Appli en ligne : https://kameo-slam.vercel.app/
 
     npm install
     npm start        ouvre ensuite http://localhost:8000
-    npm test         vérifie les 41 leçons et la liste hors ligne
+    npm test         vérifie les 146 leçons, la liste hors ligne et les animations
+
+## Contenu
+
+146 leçons, 7 thèmes, 30 unités, 87 mots de glossaire. Chaque leçon : cours, quiz, défi, source officielle.
+
+Modes : révision espacée, sprint de 60 secondes, examen blanc sur 20, bac à sable SQL et JavaScript, cartes mémo, quêtes et trophées.
 
 ## Organisation
 
     public/                 tout ce qui est publié par Vercel
-      index.html
+      index.html            page et écran de chargement
       sw.js                 mode hors ligne
-      manifest.webmanifest  installation sur téléphone
       css/                  base, composants, parcours, leçon, mascotte
-      img/                  icônes et personnages
+      img/                  icônes, personnages, écrans de démarrage iPhone
       js/
         main.js             point d'entrée
-        donnees/            les leçons, un fichier par thème
-        ecrans/             parcours, thèmes, réviser, profil, leçon, quiz, fin
-        defis/              éditeur de code, dialogue client, analyse de journaux
-        composants/         mascotte, icônes, barres, cadre de leçon
-        noyau/              sauvegarde, sons, confettis, navigation
+        donnees/            leçons de base, un fichier par thème
+          approfondir/      unités avancées
+          outils.js         fabriques de leçons et sources
+          glossaire.js      mots du mémo
+        ecrans/             un fichier par écran
+        defis/              un fichier par type de défi
+        composants/         mascotte et ses poses, décors, icônes, barres
+        noyau/              sauvegarde, sons, effets, quêtes, navigation
     tests/                  contrôles lancés par npm test
     vercel.json             publie le dossier public
 
 ## Ajouter une leçon
 
-Ouvre le fichier du thème dans `public/js/donnees/`, copie une leçon, change son `id`, puis lance `npm test`.
+Dans `public/js/donnees/approfondir/`, ajoute un appel à `lecon` dans une unité, puis lance `npm test` :
 
-Champs : `t` titre, `c` cours, `x` exemple, `r` réflexe de pro, `q` questions, `d` défi.
+    lecon('s23', 'Titre', ['Idée 1', 'Idée 2'], 'exemple de code', 'Réflexe de pro',
+      [q('Question', 'bonne | bonne', 'mauvaise | mauvaise')],
+      ordre('Consigne', ['étape 1', 'étape 2', 'étape 3', 'étape 4'], 'Explication'), 'mysql')
 
-Un nouveau fichier doit aussi être ajouté à la liste de `sw.js` : `npm test` le signale en cas d'oubli.
+Défis possibles : `ordre`, `paires`, `trous`, `pick`, `talk`, `js`, `sql`, `code`.
+
+Un nouveau fichier s'ajoute aussi à la liste de `sw.js` : `npm test` le signale en cas d'oubli.
 
 ## Limites
 

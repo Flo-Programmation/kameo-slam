@@ -3,6 +3,9 @@ import initSqlJs from 'sql.js/dist/sql-asm.js';
 import { LECONS } from '../public/js/donnees/index.js';
 import { corrigerRegles } from '../public/js/defis/regles.js';
 
+// trous.js dépend de la page : on relit ici la même règle pour les trous
+const TROU = /\[\[((?:\[\]|[^\]])+(?:\[\])?)\]\]/g;
+const ids = new Set();
 const SQL = await initSqlJs();
 const erreurs = [];
 
@@ -18,7 +21,19 @@ const js = (d, code) => d.tests.every(([x, attendu]) => {
 
 for (const { lecon: { id, q, d } } of LECONS) {
   const verifier = (ok, message) => { if (!ok) erreurs.push(`${id} : ${message}`); };
+  verifier(!ids.has(id), 'id en double');
+  ids.add(id);
   q.forEach(([, choix, bons], i) => verifier(bons.length && bons.every(b => b < choix.length), `quiz ${i + 1}`));
+  if (d.k === 'ordre') verifier(d.items.length >= 4 && new Set(d.items).size === d.items.length, 'étapes');
+  if (d.k === 'paires') verifier([0, 1].every(c => new Set(d.couples.map(p => p[c])).size === d.couples.length), 'paires en double');
+  if (d.k === 'trous') {
+    const r = [...d.texte.matchAll(TROU)].map(m => m[1]);
+    verifier(r.length >= 3 && !d.texte.replace(TROU, '').includes('[['), 'trous');
+    verifier(d.pieges.every(p => !r.includes(p)), 'piège identique à une réponse');
+  }
+  if (d.k === 'pick') verifier(d.lines.some(l => l[1]) && d.opts[d.good] && d.h.length === 3, 'analyse');
+  if (d.k === 'talk') verifier(d.steps.every(s => s.length === 6), 'dialogue');
+  if (d.h) verifier(d.h.length === 3, 'il faut 3 indices');
   if (d.k === 'sql') {
     const attendu = sql(d, d.sol);
     let depart;

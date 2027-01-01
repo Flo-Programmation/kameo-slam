@@ -10,6 +10,42 @@
   <link rel="icon" href="img/icones/icon.svg">
   <link rel="apple-touch-icon" href="img/icones/icon-192.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Nunito:wght@700;800;900&display=swap">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="img/demarrage/640x1136.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="img/demarrage/750x1334.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="img/demarrage/828x1792.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/demarrage/1242x2688.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/demarrage/1125x2436.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/demarrage/1170x2532.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/demarrage/1179x2556.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/demarrage/1206x2622.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/demarrage/1260x2736.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/demarrage/1284x2778.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/demarrage/1290x2796.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/demarrage/1320x2868.png">
+  <style>
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;background:radial-gradient(circle at 50% 38%,#8B76F5,#6C55E0 45%,#4C38B0);color:#fff;font:800 16px/1.5 Nunito,system-ui,sans-serif;text-align:center;overflow:hidden}
+#splash::before{content:"";position:absolute;left:50%;top:40%;width:170vmax;height:170vmax;margin:-85vmax;background:repeating-conic-gradient(#ffffff12 0 9deg,transparent 9deg 20deg);animation:s-tour 50s linear infinite}
+#splash>*{position:relative}
+#splash .s-disque{width:min(64vw,270px);aspect-ratio:1;border-radius:50%;background:#F5F2FF;display:grid;place-items:center;box-shadow:0 10px 0 #33257F;animation:s-entre .7s cubic-bezier(.2,1.6,.4,1)}
+#splash svg{width:84%;overflow:visible}
+#splash .s-peau{animation:s-couleur 4s linear infinite}
+#splash .eye{animation:s-oeil 2.4s ease-in-out infinite}
+#splash .s-nom{display:flex;font-size:52px;line-height:1;font-weight:900;margin:0}
+#splash .s-nom span{animation:s-lettre .6s cubic-bezier(.2,1.8,.4,1) backwards}
+#splash .s-barre{width:min(72vw,280px);height:16px;border-radius:10px;background:#33257F}
+#splash .s-barre i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(#FFDB8F,#FFC857);animation:s-charge 2.6s cubic-bezier(.1,.7,.3,1) forwards;transition:width .2s}
+#splash.plein .s-barre i{animation:none;width:100%}
+#splash p{margin:0;max-width:300px;min-height:48px;text-wrap:balance}
+#splash button{font:900 16px Nunito,system-ui,sans-serif;min-height:48px;padding:0 24px;border:0;border-radius:16px;background:#FFC857;color:#1B1F3B}
+@keyframes s-tour{to{transform:rotate(1turn)}}
+@keyframes s-entre{from{transform:scale(.2) rotate(-40deg);opacity:0}}
+@keyframes s-couleur{0%,100%{filter:none}25%{filter:hue-rotate(90deg)}50%{filter:hue-rotate(160deg)}75%{filter:hue-rotate(290deg)}}
+@keyframes s-oeil{0%,15%,100%{transform:none}30%,45%{transform:translate(-7px,3px)}60%,80%{transform:translate(5px,-5px)}}
+@keyframes s-lettre{from{transform:translateY(60px) scale(.2) rotate(30deg);opacity:0}}
+@keyframes s-charge{to{width:88%}}
+@media(prefers-reduced-motion:reduce){#splash *,#splash::before{animation:none!important}#splash .s-barre i{width:60%}}
+  </style>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/composants.css">
   <link rel="stylesheet" href="css/parcours.css">
@@ -17,6 +53,29 @@
   <link rel="stylesheet" href="css/kameo.css">
 </head>
 <body>
+  <!-- chargement -->
+  <div id="splash" role="status" aria-label="Chargement de Kaméo">
+    <div class="s-disque"><svg viewBox="0 0 270 220" aria-hidden="true"><defs><linearGradient id="g0" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#A99BFF"/><stop offset=".55" stop-color="#6C55E0"/><stop offset="1" stop-color="#33257F"/></linearGradient></defs><g class="branche"><path d="M8 188C70 176 160 196 252 172" fill="none" stroke="#7A4A32" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" /><path d="M20 184C76 175 150 190 240 171" fill="none" stroke="#A06A48" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/><path d="M30 185q-8-28-28-30q2 28 28 30zM228 178q6 30 30 28q-4-28-30-28z" fill="#5BA55B"/></g><g class="s-peau"><g class="tail"><path d="M82 138C42 132 18 162 34 194C50 222 98 214 94 188C91 170 64 168 62 186C61 196 74 200 78 192" fill="none" stroke="url(#g0)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" /></g><g class="body"><path d="M66 150C62 92 108 62 148 74C166 40 196 20 208 30C206 46 210 56 224 66C244 80 254 100 240 112C224 126 200 122 188 130C178 160 150 178 116 176C90 176 70 168 66 150Z" fill="url(#g0)"/><path d="M92 160C112 176 158 170 180 134C166 146 120 152 92 160Z" fill="#fff" opacity=".6"/><path d="M188 112q22 8 50-4" fill="none" stroke="#1D1450" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M70 118l-9-9 13-1-6-13 14 4 0-14 12 9 7-13 7 12 11-9 3 13" fill="#FFC857"/><g class="taches" fill="#FFC857"><circle cx="104" cy="112" r="7"/><circle cx="126" cy="132" r="10"/><circle cx="98" cy="142" r="5"/><circle cx="150" cy="106" r="5"/></g><circle cx="192" cy="72" r="30" fill="#A99BFF" stroke="#33257F" stroke-width="3"/><circle cx="192" cy="72" r="19" fill="#fff"/><g class="eye"><circle cx="195" cy="73" r="11" fill="#0B2233"/><circle cx="199" cy="68" r="4" fill="#fff"/></g><circle cx="232" cy="92" r="3" fill="#1D1450"/></g><path d="M112 164q-6 18-16 22M112 186l-12 6M112 180l2 12M164 156q2 18 14 24M178 180l-8 11M178 180l10 9" fill="none" stroke="#6C55E0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /></g></svg></div>
+    <h1 class="s-nom" aria-hidden="true"><span style="animation-delay:0.25s">K</span><span style="animation-delay:0.32s">a</span><span style="animation-delay:0.39s">m</span><span style="animation-delay:0.46s">é</span><span style="animation-delay:0.53s">o</span></h1>
+    <div class="s-barre"><i></i></div>
+    <p id="astuce"></p>
+  </div>
+  <script>
+    // Une astuce au hasard, et un secours si le chargement bloque.
+    (function () {
+      var a = ['Un caméléon bouge ses deux yeux séparément. Toi, garde les tiens sur les logs.', 'Jamais de variable collée dans une requête SQL.', '3 copies, 2 supports, 1 hors site : la règle des sauvegardes.', 'Une session de 10 minutes par jour vaut mieux que 3 heures le dimanche.', 'NULL ne se compare pas avec = : écris IS NULL.', 'Un bug corrigé mérite son test.', 'À l\'écrit : je nomme, je justifie, je propose.'];
+      var p = document.getElementById('astuce');
+      p.textContent = a[Math.floor(Math.random() * a.length)];
+      window.secours = setTimeout(function () {
+        p.textContent = 'Le chargement est long. Vérifie ta connexion.';
+        var b = document.createElement('button');
+        b.textContent = 'Recharger';
+        b.onclick = function () { location.reload(); };
+        p.after(b);
+      }, 12000);
+    })();
+  </script>
+  <!-- /chargement -->
   <canvas id="fx" aria-hidden="true"></canvas>
   <div id="app"></div>
   <div id="toast" role="status" hidden></div>

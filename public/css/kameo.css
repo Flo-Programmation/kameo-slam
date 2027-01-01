@@ -1,18 +1,56 @@
-/* Mascotte : proportions et animations. */
-.kbox{perspective:600px;display:flex;justify-content:center}
-.kameo{width:240px;max-width:80%;transform-style:preserve-3d;transition:transform .2s;overflow:visible;cursor:pointer}
-.kameo.mini{width:120px;flex:none}
-.kameo .body{animation:breathe 3.2s ease-in-out infinite;transform-origin:140px 178px}
-.kameo .tail{animation:wag 2.6s ease-in-out infinite;transform-origin:82px 140px}
-.kameo .lid{transform:scaleY(0);transform-origin:192px 42px;animation:blink 4.5s infinite}
-.kameo .tongue{transform:scaleX(0);transform-origin:236px 110px}
-.kameo.happy{animation:hop .9s cubic-bezier(.3,1.4,.5,1)}.kameo.happy .tongue{animation:lick .5s .25s}
-.kameo.sad{animation:shake .6s}.kameo.sad .lid{animation:none;transform:scaleY(.45)}
-.kameo.party{animation:spin 1.4s cubic-bezier(.3,1,.4,1),hop .9s 1.4s 3}.kameo.party .tongue{animation:lick .5s 1.5s 3}
-@keyframes breathe{50%{transform:scale(1.03,.965)}}
-@keyframes wag{50%{transform:rotate(-9deg)}}
-@keyframes blink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
-@keyframes lick{40%,60%{transform:scaleX(1)}}
-@keyframes hop{30%{translate:0 -34px;scale:.95 1.08}60%{translate:0 0;scale:1.1 .9}}
-@keyframes shake{20%,60%{translate:-14px 0;rotate:-5deg}40%,80%{translate:14px 0;rotate:5deg}}
-@keyframes spin{from{transform:rotateY(0) scale(.4)}to{transform:rotateY(720deg) scale(1)}}
+/* Mascotte : proportions, humeurs et animations de chaque pose. */
+.kbox { perspective: 600px; display: flex; justify-content: center; }
+.kameo { width: 240px; max-width: 80%; transform-style: preserve-3d; transition: transform .2s; overflow: visible; cursor: pointer; }
+.kameo.mini { width: 120px; flex: none; }
+.kameo .body { animation: breathe 3.2s ease-in-out infinite; transform-origin: 140px 178px; }
+.kameo .tail { animation: wag 2.6s ease-in-out infinite; transform-origin: 82px 140px; }
+.kameo .lid { transform: scaleY(0); transform-origin: 192px 42px; animation: blink 4.5s infinite; }
+.kameo .tongue { transform: scaleX(0); transform-origin: 236px 110px; }
+.kameo .taches circle { animation: tache 5s ease-in-out infinite; } .kameo .taches circle:nth-child(2n) { animation-delay: -2.5s; }
+.kameo.happy { animation: hop .9s cubic-bezier(.3, 1.4, .5, 1); } .kameo.happy .tongue { animation: lick .5s .25s; }
+.kameo.sad { animation: shake .6s; } .kameo.sad .lid { animation: none; transform: scaleY(.45); }
+.kameo.party { animation: spin 1.4s cubic-bezier(.3, 1, .4, 1), hop .9s 1.4s 3; } .kameo.party .tongue { animation: lick .5s 1.5s 3; }
+
+.kameo .vole { animation: vole 3.6s ease-in infinite; } .kameo .v2 { animation-delay: -1.2s; } .kameo .v3 { animation-delay: -2.4s; }
+.pose-dort .lid { animation: none; transform: none; }
+.pose-dort .body { animation-duration: 4.6s; } .pose-dort .tail { animation-duration: 6s; }
+.kameo .bulle-nez { transform-origin: 238px 112px; animation: gonfle 4.6s ease-in-out infinite; }
+.kameo .balance { transform-origin: 134px 24px; animation: balance 3s ease-in-out infinite; }
+.kameo .langue path { stroke-dasharray: 0 200; animation: tir 4s infinite; }
+.kameo .bug { animation: bug 4s infinite; transform-origin: 262px 36px; }
+.kameo .tape { animation: tape .28s ease-in-out infinite alternate; } .kameo .tape.b { animation-delay: -.14s; }
+.kameo .ordi path:last-child { animation: lueur 2s ease-in-out infinite; }
+.kameo .feuille { transform-origin: 214px 150px; animation: feuille 4s ease-in-out infinite; }
+.kameo .groove { transform-origin: 140px 196px; animation: groove 1s ease-in-out infinite; }
+.kameo .scrute { animation: scrute 4s ease-in-out infinite; }
+.kameo .vapeur { animation: vapeur 2.4s ease-in-out infinite; } .kameo .vapeur.b { animation-delay: -1.2s; }
+.kameo .fantome { animation: fantome 6s ease-in-out infinite; } .kameo .contour { animation: contour 6s ease-in-out infinite; }
+.kameo .vague { animation: vague 2.4s ease-in-out infinite; transform-origin: 140px 200px; } .kameo .trait { stroke-dasharray: 20 20; animation: trait .5s linear infinite; }
+.kameo .coupe { animation: coupe 1.6s ease-in-out infinite; transform-origin: 229px 190px; }
+.kameo .etoiles path { animation: scintille 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; } .kameo .etoiles path:last-child { animation-delay: -.7s; }
+
+@keyframes breathe { 50% { transform: scale(1.03, .965); } }
+@keyframes wag { 50% { transform: rotate(-9deg); } }
+@keyframes tache { 50% { fill: #FFE29A; } }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(0); } 96% { transform: scaleY(1); } }
+@keyframes lick { 40%, 60% { transform: scaleX(1); } }
+@keyframes hop { 30% { translate: 0 -34px; scale: .95 1.08; } 60% { translate: 0 0; scale: 1.1 .9; } }
+@keyframes shake { 20%, 60% { translate: -14px 0; rotate: -5deg; } 40%, 80% { translate: 14px 0; rotate: 5deg; } }
+@keyframes spin { from { transform: rotateY(0) scale(.4); } to { transform: rotateY(720deg) scale(1); } }
+@keyframes vole { 0% { opacity: 0; transform: translate(0, 16px); } 25%, 60% { opacity: .8; } 100% { opacity: 0; transform: translate(10px, -22px); } }
+@keyframes gonfle { 0%, 100% { transform: scale(.35); } 50% { transform: scale(1.15); } }
+@keyframes balance { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes tir { 0%, 52% { stroke-dasharray: 0 200; } 58%, 62% { stroke-dasharray: 100 200; } 70%, 100% { stroke-dasharray: 0 200; } }
+@keyframes bug { 0% { transform: translate(-50px, -26px) rotate(-20deg); opacity: 0; } 12% { opacity: 1; } 25% { transform: translate(-20px, 2px) rotate(15deg); } 40%, 60% { transform: none; opacity: 1; } 69% { transform: translate(-32px, 72px) scale(.3); opacity: 1; } 70%, 100% { transform: translate(-32px, 72px) scale(0); opacity: 0; } }
+@keyframes tape { to { transform: translateY(-7px); } }
+@keyframes lueur { 50% { opacity: .55; } }
+@keyframes feuille { 0%, 60% { transform: scaleX(1); } 80%, 100% { transform: scaleX(-1); } }
+@keyframes groove { 0%, 100% { transform: rotate(-5deg) translateX(-4px); } 25%, 75% { transform: scaleY(.95); } 50% { transform: rotate(5deg) translateX(4px); } }
+@keyframes scrute { 0%, 100% { transform: translate(-16px, 0); } 50% { transform: translate(12px, -8px); } }
+@keyframes vapeur { 0% { opacity: 0; transform: translateY(8px); } 50% { opacity: .9; } 100% { opacity: 0; transform: translateY(-10px); } }
+@keyframes fantome { 0%, 35%, 100% { opacity: 1; filter: none; } 55%, 75% { opacity: .07; } }
+@keyframes contour { 0%, 35%, 100% { opacity: 0; } 55%, 75% { opacity: .9; } }
+@keyframes vague { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-14px) rotate(4deg); } }
+@keyframes trait { to { stroke-dashoffset: 40; } }
+@keyframes coupe { 50% { transform: translateY(-10px) rotate(6deg); } }
+@keyframes scintille { 50% { transform: scale(.4) rotate(40deg); opacity: .3; } }

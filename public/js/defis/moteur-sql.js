@@ -1,4 +1,6 @@
 // Exécute le SQL dans le navigateur avec sql.js (SQLite), chargé à la première requête.
+import { SETUP } from '../donnees/outils.js';
+
 const SQLJS = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-asm.js';
 let chargement;
 
@@ -23,6 +25,16 @@ async function executer(defi, code) {
 }
 
 const tableau = r => r.length ? r.map(x => `${x.columns.join(' | ')}\n${x.values.map(v => v.join(' | ')).join('\n')}`).join('\n\n') : 'Aucune ligne renvoyée.';
+
+// Base gardée ouverte pour le bac à sable
+export async function baseLibre() {
+  const SQL = await charger(), db = new SQL.Database();
+  db.run(SETUP);
+  return {
+    lancer(code) { const r = db.exec(code); return r.length ? tableau(r) : `Exécuté. Lignes modifiées : ${db.getRowsModified()}.`; },
+    close: () => db.close(),
+  };
+}
 
 // Compare le résultat du joueur à celui de la solution.
 export async function corrigerSQL(defi, code) {

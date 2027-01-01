@@ -1,8 +1,4 @@
-const base=`CREATE TABLE client(id INTEGER PRIMARY KEY, nom TEXT, ville TEXT);
-CREATE TABLE commande(id INTEGER PRIMARY KEY, client_id INTEGER REFERENCES client(id), total REAL, jour TEXT);
-INSERT INTO client VALUES(1,'Payet','Saint Denis'),(2,'Hoarau','Saint Pierre'),(3,'Grondin','Saint Denis');
-INSERT INTO commande VALUES(1,1,120,'2026-03-02'),(2,1,80,'2026-11-15'),(3,2,45,'2026-12-20');`;
-const sql=(e,sol,h,o={})=>Object.assign({k:'sql',e,setup:base,start:'-- écris ta requête ici\n',sol,h},o);
+import { sql, SETUP as base } from './outils.js';
 
 export default {
   id: 'sql',

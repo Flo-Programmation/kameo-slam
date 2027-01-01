@@ -1,12 +1,12 @@
 // Barre de statistiques en haut et navigation (en bas sur téléphone, à gauche sur ordinateur).
 import { $$, app } from '../noyau/dom.js';
-import { etat, niveau, serie, joueAujourdhui } from '../noyau/etat.js';
+import { cartesDues, etat, niveau, serie, joueAujourdhui } from '../noyau/etat.js';
 import { aller } from '../noyau/routeur.js';
 import { son } from '../noyau/sons.js';
 import { THEMES } from '../donnees/index.js';
 import { ICONES } from './icones.js';
 
-const ONGLETS = [['parcours', 'Parcours'], ['themes', 'Thèmes'], ['reviser', 'Réviser'], ['profil', 'Profil']];
+const ONGLETS = [['parcours', 'Parcours'], ['entrainer', 'S\'entraîner'], ['quetes', 'Quêtes'], ['memo', 'Mémo'], ['profil', 'Profil']];
 
 function stats() {
   const theme = THEMES.find(t => t.id === etat.theme) || THEMES[0];
@@ -19,11 +19,12 @@ function stats() {
   </header>`;
 }
 
+const pastille = id => id === 'entrainer' && cartesDues().length ? `<em>${Math.min(99, cartesDues().length)}</em>` : '';
 const navigation = actif => `<nav class="onglets" aria-label="Navigation"><b class="marque">Kaméo</b>${ONGLETS.map(([id, nom]) =>
-  `<button data-vers="${id}" ${id === actif ? 'aria-current="page"' : ''}>${ICONES[id]}<span>${nom}</span></button>`).join('')}</nav>`;
+  `<button data-vers="${id}" ${id === actif ? 'aria-current="page"' : ''}>${ICONES[id]}${pastille(id)}<span>${nom}</span></button>`).join('')}</nav>`;
 
 export const pagePrincipale = (actif, contenu) => `${navigation(actif)}<div class="page">${stats()}<main class="contenu ${actif}">${contenu}</main></div>`;
 
 export function brancherBarres() {
-  $$('[data-vers]', app).forEach(b => { b.onclick = () => { son('tap'); aller(b.dataset.vers); }; });
+  $$('[data-vers]', app).forEach((b, i) => { b.onclick = () => { son('onglet', i % 5); aller(b.dataset.vers); }; });
 }
