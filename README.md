@@ -2,7 +2,7 @@
 
 Application d'entraînement au BTS SIO option SLAM : cours courts, quiz et défis, avec XP et niveaux.
 
-Appli en ligne : https://flo-programmation.github.io/kameo-slam/
+Appli en ligne : https://kameo-slam.vercel.app/
 
 ## Contenu
 
