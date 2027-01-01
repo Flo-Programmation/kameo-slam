@@ -1,5 +1,5 @@
 // Réunit deux progressions du même joueur, venues de deux appareils. Aucune n'efface l'autre.
-const LOCAUX = ['theme', 'mute', 'volume', 'ambiance', 'free', 'brouillon', 'rappelFerme']; // réglages propres à l'appareil
+const LOCAUX = ['theme', 'mute', 'volume', 'ambiance', 'free', 'brouillon', 'rappelOuvert']; // réglages propres à l'appareil
 const rang = cle => { const [a, m, j] = String(cle || '0-0-0').split('-').map(Number); return a * 400 + m * 32 + j; };
 const plusGrands = (a = {}, b = {}) => Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map(k => [k, Math.max(a[k] || 0, b[k] || 0)]));
 const recente = (a, b) => !a ? b : !b ? a : (a.m || 0) !== (b.m || 0) ? ((a.m || 0) > (b.m || 0) ? a : b) : a.b >= b.b ? a : b;

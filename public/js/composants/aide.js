@@ -30,10 +30,11 @@ export const outils = liste => `<dl class="outils">${liste.map(o => `<div><dt>${
 // Version courte pour le défi : on touche un nom pour lire son explication.
 const outilsPlies = liste => `<div class="plies">${liste.map(o => `<details><summary>${esc(o[0])}</summary><div>${detail(o)}</div></details>`).join('')}</div>`;
 
+const GRAND = matchMedia('(min-width: 1000px)');
 // Le cours de la leçon, ouvert ou fermé selon le dernier choix du joueur.
-export const rappel = (theme, lecon) => `<details class="rappel" id="rappel" style="--c:${theme.couleur}" ${etat.rappelFerme ? '' : 'open'}><summary>${ICONES.cahier}<span class="grow">Rappel du cours</span></summary>
+export const rappel = (theme, lecon) => `<details class="rappel" id="rappel" style="--c:${theme.couleur}" ${etat.rappelOuvert ?? GRAND.matches ? 'open' : ''}><summary>${ICONES.cahier}<span class="grow">Rappel du cours</span></summary>
   <h3>${esc(lecon.t)}</h3><ul>${lecon.c.map(p => `<li>${esc(p)}</li>`).join('')}</ul><b>Exemple</b><pre>${colorer(lecon.x)}</pre><b>Boîte à outils</b> <small>Touche un nom pour le revoir.</small>${outilsPlies(lecon.o)}<p><b>Réflexe de pro :</b> ${esc(lecon.r)}</p></details>`;
 
 export function brancherRappel() {
-  $('#rappel summary').onclick = () => { etat.rappelFerme = $('#rappel').open; sauver(); son('page'); };
+  $('#rappel summary').onclick = () => { etat.rappelOuvert = !$('#rappel').open; sauver(); son('page'); };
 }

@@ -21,12 +21,24 @@ import javaPlus from './approfondir/java.js';
 import kotlinPlus from './approfondir/kotlin.js';
 import supportPlus from './approfondir/support.js';
 
+// Une ponctuation ne part jamais seule à la ligne : espace insécable avant : ; ? ! » et après «.
+export const typo = s => typeof s === 'string' ? s.replace(/ ([:;?!»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0') : s;
+function soigner(l) {
+  l.t = typo(l.t); l.r = typo(l.r); l.c = l.c.map(typo);
+  l.o = l.o.map(([nom, texte, exemple]) => [nom, typo(texte), exemple]);
+  l.q = l.q.map(([question, choix, bons]) => [typo(question), choix.map(typo), bons]);
+  const d = l.d;
+  for (const k of ['e', 'why', 'ask', 'end']) if (d[k]) d[k] = typo(d[k]);
+  for (const k of ['h', 'opts', 'items']) if (d[k]) d[k] = d[k].map(typo);
+  for (const k of ['steps', 'couples']) if (d[k]) d[k] = d[k].map(x => x.map(typo));
+}
+
 // Découpe les leçons de base en unités : [titre, nombre de leçons].
 // Chaque leçon reçoit sa boîte à outils (lecon.o) : tout ce que le quiz et le défi utilisent.
 function theme(base, decoupe, suite, boite) {
   let debut = 0;
   const unites = decoupe.map(([titre, n]) => ({ titre, lecons: base.lecons.slice(debut, debut += n) })).concat(suite);
-  unites.flatMap(u => u.lecons).forEach(l => { l.o = boite[l.id]; });
+  unites.flatMap(u => u.lecons).forEach(l => { l.o = boite[l.id]; soigner(l); });
   return { ...base, unites, lecons: unites.flatMap(u => u.lecons) };
 }
 

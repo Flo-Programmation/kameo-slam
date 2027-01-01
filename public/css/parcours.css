@@ -1,6 +1,6 @@
 /* Chemin de leçons. --c et --cd : couleurs du thème, --x : décalage de la pastille. */
 .contenu.parcours { padding-top: 0; }
-.parcours section { --t: color-mix(in srgb, var(--c) 7%, #fff); position: relative; isolation: isolate; padding-bottom: 70px; }
+.parcours section { scroll-margin-top: calc(56px + var(--haut)); --t: color-mix(in srgb, var(--c) 7%, #fff); position: relative; isolation: isolate; padding-bottom: 70px; }
 .parcours section::before { content: ""; position: absolute; z-index: -2; inset: 0 calc(50% - 50vw); background: var(--t); }
 .parcours section:first-of-type::before { inset-block-start: -60px; }
 .vaguelette { position: absolute; z-index: -2; left: calc(50% - 50vw); width: 100vw; height: 40px; top: -39px; color: var(--t); fill: currentColor; } section:first-of-type .vaguelette { display: none; }
@@ -41,8 +41,8 @@
 .carte { position: absolute; z-index: 4; top: calc(100% + 24px); left: 50%; width: min(330px, 100%); margin-left: calc(min(330px, 100%) / -2); background: var(--c); color: #fff; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; scroll-margin-bottom: 110px; animation: pop .25s cubic-bezier(.3, 1.5, .5, 1); }
 .carte::before { content: ""; position: absolute; top: -8px; left: calc(50% + var(--x)); width: 18px; height: 18px; margin-left: -9px; background: inherit; transform: rotate(45deg); border-radius: 4px; }
 .carte button { color: var(--c); border: 0; box-shadow: 0 4px 0 var(--cd); font-weight: 900; }
-.carte.grise { background: #EFECF6; color: var(--ink); }
-.parcours section:last-of-type { padding-bottom: 200px; } .parcours section:last-of-type::before { bottom: -120px; }
+.carte.grise { background: #fff; color: var(--ink); border: 2px solid var(--lined); } .carte.grise::before { top: -10px; border: solid var(--lined); border-width: 2px 0 0 2px; }
+.parcours section:last-of-type { padding-bottom: 90px; } .parcours section:last-of-type::before { bottom: -120px; }
 
 .parcours section:has(.carte) { z-index: 4; }
 

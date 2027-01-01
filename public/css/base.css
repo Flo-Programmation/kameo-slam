@@ -13,6 +13,7 @@
 html, body { overflow-x: clip; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 700 16px/1.5 var(--f); -webkit-tap-highlight-color: transparent; }
 h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+p, li, dd, small { text-wrap: pretty; } a { color: var(--deep); } .bloque { white-space: pre; }
 h1, h2, h3 { line-height: 1.25; font-weight: 900; text-wrap: balance; }
 h1 { font-size: 24px; } h2 { font-size: 19px; } h3 { font-size: 18px; }
 small { font-size: 13px; color: var(--soft); }

@@ -87,7 +87,7 @@ export function editeur(theme, d, { lecon, quitter, reussi }) {
     corps: volets(`<h1>Défi ${esc(langage)}</h1>${mission(theme, d, 'code')}${rappel(theme, lecon)}
       ${d.k === 'js' ? `<div class="attendu"><h2>Ta fonction doit donner</h2><div class="tests mono">${d.tests.map(([x, v]) => `<div>${esc(x)} → ${esc(JSON.stringify(v))}</div>`).join('')}</div></div>` : ''}
       ${d.k === 'sql' ? '<div class="attendu" id="apercu"><p class="note">Chargement des tables...</p></div>' : ''}
-      ${d.k === 'code' ? '<div class="attendu"><h2>À écrire dans ton code <span id="compte"></span></h2><ul class="liste" id="liste"></ul></div>' : ''}`, `<div class="terminal"><label for="code">${esc(langage)}</label><textarea id="code" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off">${esc(etat.brouillon?.id === lecon.id && etat.brouillon.enonce === d.e ? etat.brouillon.code : d.start)}</textarea>
+      ${d.k === 'code' ? '<div class="attendu"><h2>À écrire dans ton code <span id="compte"></span></h2><ul class="liste" id="liste"></ul></div>' : ''}`, `<div class="terminal"><label for="code">${esc(langage)}</label><textarea id="code" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off">${esc(etat.brouillon?.id === lecon.id && etat.brouillon.enonce?.replaceAll('\u00a0', ' ') === d.e.replaceAll('\u00a0', ' ') ? etat.brouillon.code : d.start)}</textarea>
       <div class="touches">${TOUCHES.map(k => `<button data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div></div>
       ${d.k === 'code' ? '<p class="note">Ici le code est relu par des règles, il n\'est pas exécuté.</p>' : ''}
       <div id="sortie"></div><div id="indices"></div>`),

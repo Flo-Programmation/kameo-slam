@@ -1,6 +1,6 @@
 // Hors ligne : réseau d'abord, copie locale en secours.
 // Change VERSION quand la liste des fichiers change.
-const VERSION = 'kameo-v8';
+const VERSION = 'kameo-v9';
 const FICHIERS = [
   './',
   'css/base.css',
