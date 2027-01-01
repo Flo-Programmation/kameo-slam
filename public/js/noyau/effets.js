@@ -58,6 +58,9 @@ export function eclats(el, n = 18, couleur) {
   demarrer();
 }
 
+// Attend une animation, sans jamais dépasser ms : un téléphone en veille les met en pause.
+export const auPlus = (animation, ms) => Promise.race([animation.finished.catch(() => {}), new Promise(ok => { setTimeout(ok, ms); })]);
+
 // Rideau rond qui part d'un bouton, change l'écran, puis s'ouvre
 export function rideau(el, couleur, changer) {
   if (calme()) return changer();
@@ -67,10 +70,10 @@ export function rideau(el, couleur, changer) {
   d.style.cssText = `--rx:${x}px;--ry:${y}px;background:${couleur}`;
   document.body.append(d);
   son('lance');
-  d.animate([{ clipPath: `circle(0 at ${x}px ${y}px)` }, { clipPath: `circle(150vmax at ${x}px ${y}px)` }], { duration: 430, easing: 'cubic-bezier(.6,0,.8,.4)', fill: 'forwards' })
-    .finished.then(() => {
+  auPlus(d.animate([{ clipPath: `circle(0 at ${x}px ${y}px)` }, { clipPath: `circle(150vmax at ${x}px ${y}px)` }], { duration: 430, easing: 'cubic-bezier(.6,0,.8,.4)', fill: 'forwards' }), 800)
+    .then(() => {
       changer();
-      return d.animate([{ transform: 'none', borderRadius: '0' }, { transform: 'translateY(-105%)', borderRadius: '0 0 50% 50%' }], { duration: 420, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' }).finished;
+      return auPlus(d.animate([{ transform: 'none', borderRadius: '0' }, { transform: 'translateY(-105%)', borderRadius: '0 0 50% 50%' }], { duration: 420, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' }), 800);
     }).finally(() => d.remove());
 }
 

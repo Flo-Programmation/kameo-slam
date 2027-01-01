@@ -2,8 +2,9 @@
 import { toast } from './noyau/dom.js';
 import { etat, utiliserJoker } from './noyau/etat.js';
 import { aller, enregistrer } from './noyau/routeur.js';
+import { veillerAuxTouches } from './noyau/reveil.js';
 import { ambiance } from './noyau/sons.js';
-import { calme } from './noyau/effets.js';
+import { auPlus, calme } from './noyau/effets.js';
 import { animerKameo } from './composants/kameo.js';
 import { parcours } from './ecrans/parcours.js';
 import { themes } from './ecrans/themes.js';
@@ -20,6 +21,7 @@ import { fin } from './ecrans/fin.js';
 
 enregistrer({ parcours: id => parcours(typeof id === 'string' ? id : undefined), themes, fiche, entrainer, sprint, examen, bac: () => bac(), quetes, memo, profil, lecon, fin });
 animerKameo();
+veillerAuxTouches();
 const jokerUtilise = utiliserJoker();
 aller('parcours');
 
@@ -39,7 +41,7 @@ addEventListener('pointerdown', () => { if (etat.ambiance) ambiance(true); }, { 
   if (!calme()) {
     await attente(260);
     const r = ecran.querySelector('.eye').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-    await ecran.animate([{ clipPath: `circle(150vmax at ${x}px ${y}px)` }, { clipPath: `circle(46px at ${x}px ${y}px)`, offset: .72 }, { clipPath: `circle(0 at ${x}px ${y}px)` }], { duration: 720, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' }).finished;
+    await auPlus(ecran.animate([{ clipPath: `circle(150vmax at ${x}px ${y}px)` }, { clipPath: `circle(46px at ${x}px ${y}px)`, offset: .72 }, { clipPath: `circle(0 at ${x}px ${y}px)` }], { duration: 720, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' }), 1200);
   }
   ecran.remove();
   if (jokerUtilise) toast('Un joker a sauvé ta série');

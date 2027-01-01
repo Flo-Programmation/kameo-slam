@@ -33,7 +33,7 @@ pre { margin: 0; overflow-x: auto; background: var(--pale); border: 2px solid va
 @keyframes arrive { from { opacity: 0; transform: translateY(26px) scale(.94); } }
 
 /* rideau entre deux écrans */
-.rideau { position: fixed; inset: 0; z-index: 30; clip-path: circle(0 at var(--rx) var(--ry)); }
+.rideau { pointer-events: none; position: fixed; inset: 0; z-index: 30; clip-path: circle(0 at var(--rx) var(--ry)); }
 .rideau::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(118deg, #ffffff1f 0 60px, transparent 60px 150px); }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

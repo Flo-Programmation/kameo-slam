@@ -43,5 +43,16 @@ for (const { lecon: { id, q, d } } of LECONS) {
   if (d.k === 'js') { verifier(js(d, d.sol), 'solution JS'); verifier(!js(d, d.start), 'départ JS'); }
   if (d.k === 'code') { verifier(corrigerRegles(d, d.sol).gagne, 'solution'); verifier(!corrigerRegles(d, d.start).gagne, 'départ'); }
 }
+// Écritures valables qui ne doivent pas être refusées
+const c2 = LECONS.find(x => x.lecon.id === 'c2').lecon.d;
+const juste = `$login = $_POST['login'];\n$req = $pdo->prepare("SELECT * FROM user WHERE login = :login");\n$req->execute(['login' => $login]);`;
+const variantes = {
+  exact: juste, 'flèche du clavier': juste.replaceAll('->', '\u2192'), 'tiret du clavier': juste.replaceAll('->', '\u2013>'),
+  'guillemets du clavier': juste.replaceAll("'", '\u2019'), majuscules: juste.replace('prepare', 'Prepare').replace('execute', 'Execute'),
+  'ancien code commenté': `${juste}\n# $sql = "SELECT * FROM user WHERE login = '$login'";`,
+};
+for (const [nom, c] of Object.entries(variantes)) if (!corrigerRegles(c2, c).gagne) erreurs.push(`c2 refuse : ${nom}`);
+if (corrigerRegles(c2, c2.start).gagne) erreurs.push('c2 accepte la faille');
+
 console.log(erreurs.length ? erreurs.join('\n') : `${LECONS.length} leçons OK`);
 process.exit(erreurs.length ? 1 : 0);
