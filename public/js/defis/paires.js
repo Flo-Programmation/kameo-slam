@@ -6,10 +6,10 @@ import { humeur } from '../composants/kameo.js';
 import { boutonContinuer, effacerVerdict, verdict } from '../composants/cadre.js';
 import { gainApres, majGain, poserDefi } from './commun.js';
 
-export function paires(theme, d, { quitter, reussi }) {
+export function paires(theme, d, { lecon, quitter, reussi }) {
   let erreurs = 0, faits = 0, choix = null;
   const cote = (c, n) => melange(d.couples.map((p, i) => [p[c], i])).map(([t, i]) => `<button class="opt" data-c="${n}" data-p="${i}" aria-pressed="false">${esc(t)}</button>`).join('');
-  poserDefi(theme, 'Relie les paires', d.e, `<div class="colonnes"><div>${cote(0, 0)}</div><div>${cote(1, 1)}</div></div>`, '', 'chasse');
+  poserDefi(theme, lecon, 'Relie les paires', `<div class="colonnes"><div>${cote(0, 0)}</div><div>${cote(1, 1)}</div></div>`, '', 'chasse');
   clic('#quit', quitter);
   const libre = () => $$('[data-p]:not(:disabled)', app);
   libre().forEach(b => {

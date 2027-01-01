@@ -6,10 +6,10 @@ import { humeur } from '../composants/kameo.js';
 import { boutonContinuer, effacerVerdict, verdict } from '../composants/cadre.js';
 import { gainApres, glisser, majGain, poserDefi } from './commun.js';
 
-export function ordre(theme, d, { quitter, reussi }) {
+export function ordre(theme, d, { lecon, quitter, reussi }) {
   let erreurs = 0, depart;
   do depart = melange(d.items.map((t, i) => [t, i])); while (depart.every(([, i], n) => i === n));
-  poserDefi(theme, 'Remets dans l\'ordre', d.e, `<ol class="places" id="places" aria-label="Ton ordre"></ol><div class="reserve" id="reserve">${depart.map(([t, i]) => `<button class="opt etiquette" data-p="${i}"><span class="rang"></span><span>${esc(t)}</span></button>`).join('')}</div>`, '<button class="btn" id="run" disabled>Vérifier</button>', 'loupe');
+  poserDefi(theme, lecon, 'Remets dans l\'ordre', `<ol class="places" id="places" aria-label="Ton ordre"></ol><div class="reserve" id="reserve">${depart.map(([t, i]) => `<button class="opt etiquette" data-p="${i}"><span class="rang"></span><span>${esc(t)}</span></button>`).join('')}</div>`, '<button class="btn" id="run" disabled>Vérifier</button>', 'loupe');
   clic('#quit', quitter);
   const places = $('#places'), reserve = $('#reserve'), tous = $$('.etiquette', app);
 

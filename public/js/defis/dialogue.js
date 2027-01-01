@@ -2,6 +2,7 @@
 import { $, $$, app, clic, esc, melange, peindre } from '../noyau/dom.js';
 import { son, vibrer } from '../noyau/sons.js';
 import { eclats } from '../noyau/effets.js';
+import { brancherRappel, mission, rappel } from '../composants/aide.js';
 import { boutonContinuer, cadre, verdict } from '../composants/cadre.js';
 
 const IMG = 'img/personnages/';
@@ -11,14 +12,15 @@ const QUI = {
   sarah: { nom: 'Sarah, cheffe d\'équipe', img: 'sarah.svg' },
 };
 
-export function dialogue(theme, d, { quitter, reussi }) {
+export function dialogue(theme, d, { lecon, quitter, reussi }) {
   const qui = QUI[d.who];
   let n = 0, erreurs = 0, frappe;
   peindre(cadre({
     avance: 70, info: '<span class="gain" id="etape"></span>',
-    corps: `<h1>Réponds au client</h1><div class="parle client"><img class="who" id="who" src="${IMG}${qui.img}" alt=""><div class="bulle"><small>${esc(qui.nom)}</small><p id="replique" aria-live="polite"></p></div></div><div class="options cascade" id="reponses"></div>`,
+    corps: `<h1>Réponds au client</h1>${mission(theme, d)}${rappel(theme, lecon)}<div class="parle client"><img class="who" id="who" src="${IMG}${qui.img}" alt=""><div class="bulle"><small>${esc(qui.nom)}</small><p id="replique" aria-live="polite"></p></div></div><div class="options cascade" id="reponses"></div>`,
     pied: '',
   }));
+  brancherRappel();
   clic('#quit', () => { clearInterval(frappe); quitter(); });
 
   function dire(texte) {

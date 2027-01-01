@@ -7,5 +7,5 @@ import { paires } from './paires.js';
 import { trous } from './trous.js';
 
 const TYPES = { talk: dialogue, pick: journaux, sql: editeur, js: editeur, code: editeur, ordre, paires, trous };
-export const defi = (theme, lecon, suite) => TYPES[lecon.d.k](theme, lecon.d, suite);
+export const defi = (theme, lecon, suite) => TYPES[lecon.d.k](theme, lecon.d, { ...suite, lecon });
 

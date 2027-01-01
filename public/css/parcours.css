@@ -42,7 +42,7 @@
 .carte::before { content: ""; position: absolute; top: -8px; left: calc(50% + var(--x)); width: 18px; height: 18px; margin-left: -9px; background: inherit; transform: rotate(45deg); border-radius: 4px; }
 .carte button { color: var(--c); border: 0; box-shadow: 0 4px 0 var(--cd); font-weight: 900; }
 .carte.grise { background: #EFECF6; color: var(--ink); }
-section:last-of-type { padding-bottom: 200px; } section:last-of-type::before { bottom: -120px; }
+.parcours section:last-of-type { padding-bottom: 200px; } .parcours section:last-of-type::before { bottom: -120px; }
 
 .parcours section:has(.carte) { z-index: 4; }
 

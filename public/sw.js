@@ -1,6 +1,6 @@
 // Hors ligne : réseau d'abord, copie locale en secours.
 // Change VERSION quand la liste des fichiers change.
-const VERSION = 'kameo-v3';
+const VERSION = 'kameo-v4';
 const FICHIERS = [
   './',
   'css/base.css',
@@ -15,6 +15,7 @@ const FICHIERS = [
   'img/personnages/payet.svg',
   'img/personnages/sarah.svg',
   'index.html',
+  'js/composants/aide.js',
   'js/composants/barres.js',
   'js/composants/cadre.js',
   'js/composants/couleurs-code.js',

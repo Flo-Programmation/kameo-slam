@@ -36,6 +36,22 @@ export async function baseLibre() {
   };
 }
 
+// Aperçu pour l'énoncé : tables du défi et résultat attendu
+export async function apercuSQL(defi) {
+  const SQL = await charger(), db = new SQL.Database();
+  try {
+    db.run(defi.setup);
+    const noms = db.exec("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY rowid")[0]?.values.flat() || [];
+    const tables = noms.map(nom => {
+      const colonnes = db.exec(`PRAGMA table_info("${nom}")`)[0].values.map(c => c[1]);
+      return { nom, colonnes, lignes: db.exec(`SELECT * FROM "${nom}" LIMIT 4`)[0]?.values || [] };
+    });
+    // Avec une requête de contrôle, le défi modifie la base : il n'y a pas de tableau à montrer.
+    const r = defi.check ? null : db.exec(defi.sol)[0];
+    return { tables, attendu: r ? { colonnes: r.columns, lignes: r.values } : null };
+  } finally { db.close(); }
+}
+
 // Compare le résultat du joueur à celui de la solution.
 export async function corrigerSQL(defi, code) {
   const mien = await executer(defi, code), attendu = await executer(defi, defi.sol);

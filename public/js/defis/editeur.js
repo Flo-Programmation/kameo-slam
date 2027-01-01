@@ -2,11 +2,13 @@
 import { $, $$, app, clic, esc, peindre } from '../noyau/dom.js';
 import { son, vibrer } from '../noyau/sons.js';
 import { confettis } from '../noyau/effets.js';
+import { ICONES } from '../composants/icones.js';
 import { humeur } from '../composants/kameo.js';
-import { boutonContinuer, bulleKameo, cadre, effacerVerdict, verdict } from '../composants/cadre.js';
-import { corrigerSQL } from './moteur-sql.js';
+import { brancherRappel, mission, rappel } from '../composants/aide.js';
+import { boutonContinuer, cadre, effacerVerdict, verdict } from '../composants/cadre.js';
+import { apercuSQL, corrigerSQL } from './moteur-sql.js';
 import { corrigerJS } from './moteur-js.js';
-import { corrigerRegles } from './regles.js';
+import { corrigerRegles, points } from './regles.js';
 
 const TOUCHES = ['{', '}', '(', ')', ';', "'", '"', '$', '=', '->', '<', '>', '[', ']'];
 
@@ -37,14 +39,45 @@ export function brancherEditeur(zone) {
   });
 }
 
-export function editeur(theme, d, { quitter, reussi }) {
+const grille = (colonnes, lignes) => `<div class="defile"><table><thead><tr>${colonnes.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${lignes.map(l => `<tr>${l.map(v => `<td>${v === null ? 'NULL' : esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+async function montrerTables(d) {
+  const zone = $('#apercu');
+  let html;
+  try {
+    const { tables, attendu } = await apercuSQL(d);
+    html = `<h2>Tables disponibles</h2>${tables.map(t => `<p class="nom-table">${esc(t.nom)}</p>${grille(t.colonnes, t.lignes)}`).join('') || '<p class="note">Aucune pour le moment.</p>'}
+      ${attendu ? `<h2>Résultat attendu</h2>${grille(attendu.colonnes, attendu.lignes)}` : '<p class="note">Ta commande change la base. Le contrôle se fait après Exécuter.</p>'}`;
+  } catch (e) { html = `<p class="note">${esc(e.message)}</p>`; }
+  if (zone.isConnected) zone.innerHTML = html;
+}
+
+// Coche les points au fil de la frappe
+function suivrePoints(d, zone) {
+  let avant = null;
+  const dessiner = () => {
+    const { aFaire, aRetirer } = points(d, zone.value), n = aFaire.filter(p => p.ok).length;
+    $('#compte').textContent = `${n} / ${aFaire.length}`;
+    $('#liste').innerHTML = aFaire.map(p => `<li class="${p.ok ? 'ok' : ''}"><i>${p.ok ? ICONES.coche : ''}</i><span>${esc(p.texte)}<span class="invisible">${p.ok ? ', fait' : ', à faire'}</span></span></li>`).join('')
+      + aRetirer.map(t => `<li class="stop"><i>${ICONES.croix}</i><span>À corriger : ${esc(t)}</span></li>`).join('');
+    if (avant !== null && n > avant) son('choix', n);
+    avant = n;
+  };
+  zone.addEventListener('input', dessiner);
+  $$('[data-k]', app).forEach(b => b.addEventListener('click', dessiner));
+  dessiner();
+}
+
+export function editeur(theme, d, { lecon, quitter, reussi }) {
   let indices = 0, solution = false;
   const gain = () => solution ? 0 : 50 - indices * 10;
   const langage = { sql: 'SQL', js: 'JavaScript' }[d.k] || d.lang;
   peindre(cadre({
     avance: 75, info: '<span class="gain" id="gain">50 XP</span>',
-    corps: `<h1>Défi ${esc(langage)}</h1>${bulleKameo(theme.id, esc(d.e), 'code')}
-      ${d.k === 'js' ? `<div class="tests mono">${d.tests.map(([x, v]) => `<div>${esc(x)} → ${esc(JSON.stringify(v))}</div>`).join('')}</div>` : ''}
+    corps: `<h1>Défi ${esc(langage)}</h1>${mission(theme, d, 'code')}${rappel(theme, lecon)}
+      ${d.k === 'js' ? `<div class="attendu"><h2>Ta fonction doit donner</h2><div class="tests mono">${d.tests.map(([x, v]) => `<div>${esc(x)} → ${esc(JSON.stringify(v))}</div>`).join('')}</div></div>` : ''}
+      ${d.k === 'sql' ? '<div class="attendu" id="apercu"><p class="note">Chargement des tables...</p></div>' : ''}
+      ${d.k === 'code' ? '<div class="attendu"><h2>À écrire dans ton code <span id="compte"></span></h2><ul class="liste" id="liste"></ul></div>' : ''}
       <div class="terminal"><label for="code">${esc(langage)}</label><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off">${esc(d.start)}</textarea>
       <div class="touches">${TOUCHES.map(k => `<button data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div></div>
       ${d.k === 'code' ? '<p class="note">Ici le code est relu par des règles, il n\'est pas exécuté.</p>' : ''}
@@ -56,6 +89,9 @@ export function editeur(theme, d, { quitter, reussi }) {
   $$('[data-k]', app).forEach(b => { b.onclick = () => { zone.setRangeText(b.dataset.k, zone.selectionStart, zone.selectionEnd, 'end'); zone.focus(); son('frappe'); }; });
   zone.addEventListener('input', effacerVerdict);
   brancherEditeur(zone);
+  brancherRappel();
+  if (d.k === 'sql') montrerTables(d);
+  if (d.k === 'code') suivrePoints(d, zone);
 
   clic('#hint', () => {
     son('indice');
