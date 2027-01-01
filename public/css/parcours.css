@@ -10,7 +10,7 @@
 .banniere button:active { transform: none; background: var(--cd); }
 .banniere .ico { width: 30px; height: 30px; }
 
-.chemin { display: flex; flex-direction: column; align-items: center; gap: 24px; padding-top: 52px; }
+.chemin { display: flex; flex-direction: column; align-items: center; gap: 24px; padding-top: 66px; }
 .etape { position: relative; width: 100%; display: flex; justify-content: center; }
 .place { position: relative; translate: var(--x) 0; }
 .pastille { position: relative; width: 76px; height: 68px; border: 0; border-radius: 50%; padding: 0; display: grid; place-items: center; background: linear-gradient(118deg, transparent 32%, #ffffff3d 32% 46%, transparent 46% 54%, #ffffff3d 54% 60%, transparent 60%) var(--c); box-shadow: 0 9px 0 var(--cd); color: #fff; }

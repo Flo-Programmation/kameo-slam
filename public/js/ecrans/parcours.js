@@ -105,5 +105,9 @@ export function parcours(versTheme) {
   $$('[data-fiche]', app).forEach(b => { b.onclick = () => { son('tap'); aller('fiche', THEMES[b.dataset.fiche]); }; });
   $('.contenu').onclick = e => { if (!e.target.closest('.carte')) fermerCarte(); };
   if (versTheme) $(`#theme-${versTheme}`).scrollIntoView();
-  else $('.ici')?.scrollIntoView({ block: 'center' });
+  else {
+    // La page reste en haut si la leçon en cours est déjà bien visible.
+    const ici = $('.ici');
+    if (ici && ici.getBoundingClientRect().bottom > innerHeight * .6) ici.scrollIntoView({ block: 'center' });
+  }
 }
