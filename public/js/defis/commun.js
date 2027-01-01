@@ -2,7 +2,7 @@
 import { $, peindre } from '../noyau/dom.js';
 import { calme } from '../noyau/effets.js';
 import { brancherRappel, mission, rappel } from '../composants/aide.js';
-import { cadre } from '../composants/cadre.js';
+import { cadre, volets } from '../composants/cadre.js';
 
 // Chaque erreur coûte 10 XP, avec un minimum de 10.
 export const gainApres = erreurs => Math.max(10, 50 - erreurs * 10);
@@ -10,7 +10,7 @@ export const gainApres = erreurs => Math.max(10, 50 - erreurs * 10);
 export function poserDefi(theme, lecon, titre, corps, pied, pose) {
   peindre(cadre({
     avance: 75, info: '<span class="gain" id="gain">50 XP</span>', pied,
-    corps: `<h1>${titre}</h1>${mission(theme, lecon.d, pose)}${rappel(theme, lecon)}${corps}`,
+    corps: volets(`<h1>${titre}</h1>${mission(theme, lecon.d, pose)}${rappel(theme, lecon)}`, corps),
   }));
   brancherRappel();
 }

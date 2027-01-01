@@ -16,7 +16,7 @@ let base;
 
 export function bac(mode = 'sql') {
   peindre(`<div class="lecon"><header class="haut"><button class="fermer" id="quit" aria-label="Quitter">${ICONES.croix}</button><b class="grow">Bac à sable</b><div class="bascule">${['sql', 'js'].map(m => `<button data-m="${m}" aria-pressed="${m === mode}">${m === 'sql' ? 'SQL' : 'JavaScript'}</button>`).join('')}</div></header>
-    <main class="corps"><p class="note">${mode === 'sql' ? 'Tables : client(id, nom, ville) et commande(id, client_id, total, jour). Tes changements restent jusqu\'à la sortie.' : 'console.log affiche dans la sortie. Arrêt automatique après 2 secondes.'}</p>
+    <main class="corps banc"><p class="note">${mode === 'sql' ? 'Tables : client(id, nom, ville) et commande(id, client_id, total, jour). Tes changements restent jusqu\'à la sortie.' : 'console.log affiche dans la sortie. Arrêt automatique après 2 secondes.'}</p>
     <div class="terminal"><label for="code">${mode === 'sql' ? 'SQL, moteur SQLite' : 'JavaScript'}</label><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off">${esc(textes[mode])}</textarea></div><div id="sortie" role="status"></div></main>
     <footer class="pied"><div class="actions"><button id="neuf">Repartir de zéro</button><button class="btn" id="run">Exécuter</button></div></footer></div>`);
   const zone = $('#code');

@@ -3,6 +3,7 @@ import { toast } from './noyau/dom.js';
 import { demarrerSynchro, statut, surSynchro } from './noyau/compte.js';
 import { etat, utiliserJoker } from './noyau/etat.js';
 import { aller, enregistrer } from './noyau/routeur.js';
+import { ecouterClavier } from './noyau/clavier.js';
 import { veillerAuxTouches } from './noyau/reveil.js';
 import { ambiance } from './noyau/sons.js';
 import { auPlus, calme } from './noyau/effets.js';
@@ -24,6 +25,7 @@ import { fin } from './ecrans/fin.js';
 enregistrer({ parcours: id => parcours(typeof id === 'string' ? id : undefined), themes, fiche, entrainer, sprint, examen, bac: () => bac(), quetes, memo, profil, compte, lecon, fin });
 animerKameo();
 veillerAuxTouches();
+ecouterClavier();
 const jokerUtilise = utiliserJoker();
 aller('parcours');
 // Une progression arrive d'un autre appareil : l'onglet affiché se met à jour, jamais une leçon en cours.

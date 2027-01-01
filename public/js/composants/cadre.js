@@ -10,6 +10,9 @@ export const cadre = ({ avance, info = '', corps, pied }) => `<div class="lecon"
   <main class="corps">${corps}</main>
   <footer class="pied" id="pied"><div id="retour" role="status"></div><div class="actions" id="actions">${pied}</div></footer></div>`;
 
+// Deux volets : la consigne et le travail. Côte à côte sur ordinateur, à la suite sur téléphone.
+export const volets = (consigne, travail, nom = 'consigne') => `<section class="volet ${nom}" tabindex="-1">${consigne}</section><section class="volet travail" tabindex="-1">${travail}</section>`;
+
 export const bulleKameo = (skin, html, pose = 'perche') => `<div class="parle">${kameo(skin, true, pose)}<div class="bulle">${html}</div></div>`;
 
 // Bandeau vert ou rouge dans le pied.

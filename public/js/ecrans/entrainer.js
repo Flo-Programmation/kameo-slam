@@ -25,12 +25,12 @@ export function entrainer() {
   const dues = cartesDues().filter(c => QUESTIONS.has(c)), n = Math.min(PAR_SESSION, dues.length), total = Object.keys(etat.cartes).length;
   const meilleure = etat.examens.length ? Math.max(...etat.examens.map(e => e.note)) : null;
   peindre(pagePrincipale('entrainer', `<h1>S'entraîner</h1>
-    <div class="revision">${kameo(dues.length ? 'php' : 'sql', true, dues.length ? 'lit' : 'dort')}<div class="grow"><h2>${dues.length ? `${dues.length} carte${dues.length > 1 ? 's' : ''} à revoir` : total ? 'Tout est à jour' : 'Aucune carte pour le moment'}</h2>
+    <div class="cote"><div class="revision">${kameo(dues.length ? 'php' : 'sql', true, dues.length ? 'lit' : 'dort')}<div class="grow"><h2>${dues.length ? `${dues.length} carte${dues.length > 1 ? 's' : ''} à revoir` : total ? 'Tout est à jour' : 'Aucune carte pour le moment'}</h2>
       <p>${total ? 'Chaque question revient juste avant l\'oubli : après 1, 3, 7, 16, 35 puis 90 jours.' : 'Termine une leçon : ses questions arriveront ici dès demain.'}</p></div>
-      ${total ? prevision() : ''}<button class="btn" id="go" ${dues.length ? '' : 'disabled'}>${dues.length ? `Réviser ${n} carte${n > 1 ? 's' : ''}` : 'Rien à revoir'}</button></div>
+      ${total ? prevision() : ''}<button class="btn" id="go" ${dues.length ? '' : 'disabled'}>${dues.length ? `Réviser ${n} carte${n > 1 ? 's' : ''}` : 'Rien à revoir'}</button></div></div><div class="cote">
     ${carte('sprint', 'surf', 'kt', 'Sprint', '60 secondes, un maximum de bonnes réponses.', etat.record ? `Record : ${etat.record}` : '')}
     ${carte('examen', 'loupe', 'cyber', 'Examen blanc', '20 questions, 20 minutes, une note sur 20.', meilleure === null ? '' : `Meilleure note : ${meilleure} / 20`)}
-    ${carte('bac', 'code', 'it', 'Bac à sable', 'Un terminal SQL et JavaScript, sans consigne.', '')}`));
+    ${carte('bac', 'code', 'it', 'Bac à sable', 'Un terminal SQL et JavaScript, sans consigne.', '')}</div>`));
   brancherBarres();
   clic('#go', () => quiz({
     liste: melange(dues).slice(0, PAR_SESSION).map(c => QUESTIONS.get(c)), debut: 0, fin: 100, revision: true, quitter: entrainer,

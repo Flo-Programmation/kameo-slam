@@ -4,7 +4,7 @@ import { ajouterCarte, compter, etat, sauver } from '../noyau/etat.js';
 import { son } from '../noyau/sons.js';
 import { aller } from '../noyau/routeur.js';
 import { ICONES } from '../composants/icones.js';
-import { bulleKameo, cadre } from '../composants/cadre.js';
+import { bulleKameo, cadre, volets } from '../composants/cadre.js';
 import { outils } from '../composants/aide.js';
 import { colorer } from '../composants/couleurs-code.js';
 import { SOURCES } from '../donnees/outils.js';
@@ -25,24 +25,25 @@ export function lecon(theme, l) {
   [cours, lancerQuiz, lancerDefi][etape](theme, l);
 }
 
-const PAR_BLOC = 3;
+const PAR_BLOC = 3, GRAND = matchMedia('(min-width: 1000px)');
 
 // Le cours se dévoile bloc par bloc : idées, exemple, boîte à outils, réflexe.
 function cours(theme, l) {
   const [nom, url] = SOURCES[l.s || SOURCE_THEME[theme.id]];
   const boites = [];
   for (let i = 0; i < l.o.length; i += PAR_BLOC) boites.push(l.o.slice(i, i + PAR_BLOC));
-  const blocs = [
-    ...l.c.map((p, i) => `<div class="bloc idee"><span class="numero" style="background:${theme.couleur}">${i + 1}</span><p>${esc(p)}</p></div>`),
+  const idees = l.c.map((p, i) => `<div class="bloc idee"><span class="numero" style="background:${theme.couleur}">${i + 1}</span><p>${esc(p)}</p></div>`);
+  const exemples = [
     `<div class="bloc"><pre class="exemple" style="--c:${theme.couleur}">${colorer(l.x)}</pre></div>`,
     ...boites.map((b, i) => `<div class="bloc boite-outils" style="--c:${theme.couleur}"><h2>Boîte à outils${boites.length > 1 ? ` ${i + 1} / ${boites.length}` : ''}</h2>${i ? '' : '<p class="note">Tout ce qui sert au quiz et au défi est ici.</p>'}${outils(b)}</div>`),
-    `<div class="bloc">${bulleKameo(theme.id, `<b>Réflexe de pro :</b> ${esc(l.r)}`, 'lit')}<a class="source" href="${url}" target="_blank" rel="noopener">${ICONES.lien} ${esc(nom)}</a></div>`,
   ];
-  peindre(cadre({ avance: 4, corps: `<small class="surtitre" style="color:${theme.couleur}">Cours rapide</small><h1>${esc(l.t)}</h1>${blocs.join('')}`, pied: '<button class="btn" id="go">Continuer</button>' }));
+  const reflexe = `<div class="bloc reflexe">${bulleKameo(theme.id, `<b>Réflexe de pro :</b> ${esc(l.r)}`, 'lit')}<a class="source" href="${url}" target="_blank" rel="noopener">${ICONES.lien} ${esc(nom)}</a></div>`;
+  peindre(cadre({ avance: 4, corps: volets(`<small class="surtitre" style="color:${theme.couleur}">Cours rapide</small><h1>${esc(l.t)}</h1>${idees.join('')}${reflexe}`, exemples.join(''), 'etude'), pied: '<button class="btn" id="go">Continuer</button>' }));
   clic('#quit', quitter);
-  const tous = $$('.bloc', app);
-  let vus = 1;
-  tous.slice(1).forEach(b => { b.hidden = true; });
+  // Le réflexe arrive en dernier. Sur ordinateur, les idées et l'exemple sont là dès le départ.
+  const tous = [...$$('.bloc:not(.reflexe)', app), $('.reflexe')];
+  let vus = GRAND.matches ? l.c.length + 1 : 1;
+  tous.slice(vus).forEach(b => { b.hidden = true; });
   clic('#go', () => {
     if (vus === tous.length) { son('passe'); avancer(l, 1); return lancerQuiz(theme, l); }
     const b = tous[vus++];

@@ -8,6 +8,7 @@ import { THEMES } from '../donnees/index.js';
 import { ICONES, coffre } from '../composants/icones.js';
 import { kameo, poseDuParcours } from '../composants/kameo.js';
 import { decor } from '../composants/decor.js';
+import { panneau } from '../composants/quetes-du-jour.js';
 import { brancherBarres, pagePrincipale } from '../composants/barres.js';
 import { ouvrirCoffre } from './coffre.js';
 
@@ -119,7 +120,7 @@ function ouvrirCarte(bouton) {
 export function parcours(versTheme) {
   mascottes = 0;
   const courante = leconCourante();
-  peindre(pagePrincipale('parcours', `${THEMES.map((t, i) => section(t, i, courante)).join('')}<button id="retourner" aria-label="Revenir à ma leçon">${ICONES.fleche}</button>`));
+  peindre(pagePrincipale('parcours', `${THEMES.map((t, i) => section(t, i, courante)).join('')}<button id="retourner" aria-label="Revenir à ma leçon">${ICONES.fleche}</button>${panneau()}`));
   brancherBarres();
   $$('.pastille', app).forEach(b => { b.onclick = e => { e.stopPropagation(); ouvrirCarte(b); }; });
   $$('[data-coffre]', app).forEach(b => {

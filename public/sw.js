@@ -1,12 +1,13 @@
 // Hors ligne : réseau d'abord, copie locale en secours.
 // Change VERSION quand la liste des fichiers change.
-const VERSION = 'kameo-v7';
+const VERSION = 'kameo-v8';
 const FICHIERS = [
   './',
   'css/base.css',
   'css/composants.css',
   'css/kameo.css',
   'css/lecon.css',
+  'css/ordinateur.css',
   'css/parcours.css',
   'img/icones/icon-192.png',
   'img/icones/icon.svg',
@@ -22,6 +23,7 @@ const FICHIERS = [
   'js/composants/decor.js',
   'js/composants/icones.js',
   'js/composants/kameo.js',
+  'js/composants/quetes-du-jour.js',
   'js/defis/commun.js',
   'js/defis/dialogue.js',
   'js/defis/editeur.js',
@@ -74,6 +76,7 @@ const FICHIERS = [
   'js/ecrans/sprint.js',
   'js/ecrans/themes.js',
   'js/main.js',
+  'js/noyau/clavier.js',
   'js/noyau/compte.js',
   'js/noyau/dom.js',
   'js/noyau/effets.js',
