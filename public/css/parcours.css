@@ -77,3 +77,5 @@
 
 .unite button { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-family: inherit; line-height: 1.25; cursor: pointer; box-shadow: none; } .unite button i { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--c); color: #fff; font: 900 14px/22px var(--f); }
 .carte .apercu { font-weight: 600; line-height: 1.45; }
+/* La carte de la dernière leçon garde son bouton au dessus de la barre du bas */
+.parcours > section:last-of-type .chemin { padding-bottom: 150px; }
