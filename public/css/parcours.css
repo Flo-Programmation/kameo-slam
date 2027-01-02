@@ -51,7 +51,7 @@
 .trace path { fill: none; stroke-linecap: round; } .trace .tout { stroke: color-mix(in srgb, var(--c) 20%, #fff); stroke-width: 7; stroke-dasharray: 1 15; } .trace .fait { stroke: color-mix(in srgb, var(--c) 45%, #fff); stroke-width: 9; }
 .luciole { fill: var(--gold); stroke: #fff; stroke-width: 2; filter: drop-shadow(0 0 7px var(--gold)); }
 .unite { align-self: stretch; display: flex; align-items: center; justify-content: center; gap: 12px; text-align: center; margin-block: 14px 0; position: relative; }
-.unite span { font-weight: 900; font-size: 17px; color: var(--cd); background: #fff; border: 2px solid color-mix(in srgb, var(--c) 22%, #fff); border-radius: 14px; padding: 7px 16px; } .unite small { background: var(--t); padding: 0 4px; color: var(--cd); }
+.unite button { font-weight: 900; font-size: 17px; color: var(--cd); background: #fff; border: 2px solid color-mix(in srgb, var(--c) 22%, #fff); border-radius: 14px; padding: 7px 16px; } .unite small { white-space: nowrap; background: var(--t); padding: 0 4px; color: var(--cd); }
 
 /* vie du parcours : rebond à l'arrivée, pause hors de l'écran */
 .etape.vu > .place, .etape.vu > .boite { animation: surgit .55s cubic-bezier(.2, 1.6, .4, 1) backwards; }
@@ -74,3 +74,6 @@
 .butin { display: flex; gap: 16px; } .butin div { background: #fff; color: var(--ink); border-radius: 20px; padding: 14px 20px; display: flex; flex-direction: column; align-items: center; animation: jaillit .6s cubic-bezier(.2, 1.5, .4, 1) backwards; } .butin div + div { animation-delay: .15s; } .butin b { font-size: 26px; font-weight: 900; } .butin .ico { width: 40px; height: 40px; }
 @keyframes jaillit { from { transform: translateY(-150px) scale(.1) rotate(-60deg); opacity: 0; } } .annonce { font-size: 20px; font-weight: 900; }
 .rayons { position: absolute !important; left: 50%; top: 42%; width: 180vmax; height: 180vmax; margin: -90vmax 0 0 -90vmax; background: repeating-conic-gradient(#ffffff1c 0 9deg, transparent 9deg 20deg); animation: tourne 40s linear infinite; pointer-events: none; -webkit-mask: radial-gradient(#000, transparent 55%); mask: radial-gradient(#000, transparent 55%); }
+
+.unite button { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-family: inherit; line-height: 1.25; cursor: pointer; box-shadow: none; } .unite button i { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--c); color: #fff; font: 900 14px/22px var(--f); }
+.carte .apercu { font-weight: 600; line-height: 1.45; }

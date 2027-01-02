@@ -35,6 +35,7 @@ import coursKotlin from './cours/kotlin.js';
 import coursSupport from './cours/support.js';
 import coursCejm from './cours/cejm.js';
 import coursCge from './cours/cge.js';
+import { PRESENTATIONS } from './presentations.js';
 
 // Une ponctuation ne part jamais seule à la ligne : espace insécable avant : ; ? ! » et après «.
 export const typo = s => typeof s === 'string' ? s.replace(/ ([:;?!»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0') : s;
@@ -56,7 +57,10 @@ function theme(base, decoupe, suite, boite, cours) {
   let debut = 0;
   const unites = decoupe.map(([titre, n]) => ({ titre, lecons: base.lecons.slice(debut, debut += n) })).concat(suite);
   unites.flatMap(u => u.lecons).forEach(l => { l.o = boite[l.id]; l.k = cours[l.id]; soigner(l); });
-  return { ...base, unites, lecons: unites.flatMap(u => u.lecons) };
+  // Présentation du thème (intro) et de chaque unité (but, acquis)
+  const [intro, details] = PRESENTATIONS[base.id];
+  unites.forEach((u, i) => { [u.but, u.acquis] = [typo(details[i][0]), details[i][1].map(typo)]; });
+  return { ...base, intro: typo(intro), unites, lecons: unites.flatMap(u => u.lecons) };
 }
 
 export const THEMES = [

@@ -65,12 +65,18 @@ fiche.className = 'definition';
 document.body.append(fiche);
 fiche.onclick = e => { if (e.target === fiche || e.target.closest('button')) fiche.close(); };
 
-function ouvrir(n) {
-  const [mot, sens, exemple, theme] = definitions[n];
+// Texte avec des **mots importants**, sans définition à ouvrir.
+export const enGras = texte => esc(texte).replace(/\*\*(.+?)\*\*/g, '<b class="cle">$1</b>');
+
+export function montrer(titre, html, theme, bouton = 'Compris') {
   fiche.style.setProperty('--c', theme.couleur);
-  fiche.innerHTML = `<div><h2>${esc(mot)}</h2><p>${esc(sens)}</p>${exemple ? `<pre${theme.texte ? ' class="prose"' : ''}>${colorer(exemple, theme.texte)}</pre>` : ''}<button class="btn">Compris</button></div>`;
+  fiche.innerHTML = `<div><h2>${esc(titre)}</h2><section>${html}</section><button class="btn">${bouton}</button></div>`;
   son('page');
   fiche.showModal();
+}
+function ouvrir(n) {
+  const [mot, sens, exemple, theme] = definitions[n];
+  montrer(mot, `<p>${esc(sens)}</p>${exemple ? `<pre${theme.texte ? ' class="prose"' : ''}>${colorer(exemple, theme.texte)}</pre>` : ''}`, theme);
 }
 document.addEventListener('click', e => {
   const el = e.target.closest?.('[data-def]');

@@ -8,6 +8,7 @@ import { THEMES } from '../donnees/index.js';
 import { ICONES, coffre } from '../composants/icones.js';
 import { kameo, poseDuParcours } from '../composants/kameo.js';
 import { decor } from '../composants/decor.js';
+import { enGras, montrer } from '../composants/motscles.js';
 import { panneau } from '../composants/quetes-du-jour.js';
 import { brancherBarres, pagePrincipale } from '../composants/barres.js';
 import { ouvrirCoffre } from './coffre.js';
@@ -49,7 +50,7 @@ function section(theme, t, courante) {
   let n = 0;
   const chemin = theme.unites.map((unite, u) => {
     const aFaire = premiere(unite.lecons), ok = unite.lecons.filter(l => etat.done[l.id]).length;
-    return `<div class="unite"><span>${esc(unite.titre)}</span><small>${ok} / ${unite.lecons.length}</small></div>${unite.lecons.map(l => pastille(theme, t, l, n++, aFaire, courante)).join('')}${boutonCoffre(theme, unite, u)}`;
+    return `<div class="unite"><button data-unite="${t}-${u}" aria-label="Présentation : ${esc(unite.titre)}">${esc(unite.titre)}<i aria-hidden="true">?</i></button><small>${ok} / ${unite.lecons.length}</small></div>${unite.lecons.map(l => pastille(theme, t, l, n++, aFaire, courante)).join('')}${boutonCoffre(theme, unite, u)}`;
   }).join('');
   return `<section id="theme-${theme.id}" style="--c:${theme.couleur};--cd:${theme.fonce}" aria-label="${esc(theme.nom)}">
     <svg class="vaguelette" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C150 -6 300 -6 450 16S800 46 950 20 1130 4 1200 16V40z"/></svg>
@@ -107,7 +108,7 @@ function ouvrirCarte(bouton) {
   const action = faite ? 'Refaire, +5 XP' : etat.etapes[lecon.id] ? 'Reprendre, +70 XP' : 'Commencer, +70 XP';
   bouton.setAttribute('aria-expanded', 'true');
   bouton.closest('.etape').insertAdjacentHTML('beforeend', `<div class="carte ${fermee ? 'grise' : ''}"><h3>${esc(lecon.t)}</h3>
-    <p>${fermee ? 'Termine la leçon au dessus pour ouvrir celle ci.' : `Leçon ${i + 1} sur ${unite.lecons.length}. Cours, quiz, puis ${TYPES[lecon.d.k]}.`}</p>
+    ${lecon.k ? `<p class="apercu">${esc(lecon.k[0].replaceAll('**', ''))}</p>` : ''}    <p>${fermee ? 'Termine la leçon au dessus pour ouvrir celle ci.' : `Leçon ${i + 1} sur ${unite.lecons.length}. Cours, quiz, puis ${TYPES[lecon.d.k]}.`}</p>
     ${fermee ? '' : `<button id="lancer">${action}</button>`}</div>`);
   clic('#lancer', () => {
     etat.theme = theme.id;
@@ -132,6 +133,13 @@ export function parcours(versTheme) {
     };
   });
   $$('[data-fiche]', app).forEach(b => { b.onclick = () => { son('page'); aller('fiche', THEMES[b.dataset.fiche]); }; });
+  $$('[data-unite]', app).forEach(b => {
+    b.onclick = e => {
+      e.stopPropagation();
+      const [t, u] = b.dataset.unite.split('-'), theme = THEMES[t], unite = theme.unites[u];
+      montrer(unite.titre, `<p>${enGras(unite.but)}</p><h3>À la fin, tu sauras</h3><ul class="acquis">${unite.acquis.map(a => `<li>${ICONES.coche}<span>${esc(a)}</span></li>`).join('')}</ul><h3>${unite.lecons.length} leçons</h3><ol class="sommaire">${unite.lecons.map(l => `<li class="${etat.done[l.id] ? 'faite' : ''}">${esc(l.t)}</li>`).join('')}</ol>`, theme, 'C\'est parti');
+    };
+  });
   $$('.objet', app).forEach(o => { o.onclick = () => { son('bulle'); eclats(o, 12); }; });
   $('.contenu').onclick = e => { if (!e.target.closest('.carte')) fermerCarte(); };
   clic('#retourner', () => { son('balance'); $('.ici').scrollIntoView({ block: 'center', behavior: calme() ? 'auto' : 'smooth' }); });
