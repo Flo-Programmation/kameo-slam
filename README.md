@@ -28,6 +28,10 @@ Modes : révision espacée, sprint de 60 secondes, examen blanc sur 20, bac à s
         donnees/            leçons de base, un fichier par thème
           approfondir/      unités avancées
           boites/           boîte à outils de chaque leçon
+          cours/            cours enrichi : définition, explication, cas réel, piège, **mots importants**
+          presentations.js  but de chaque thème et de chaque unité
+          questions.js      une question d'application par leçon
+          mots.js           tous les mots du mémo et le jeu des définitions
           outils.js         fabriques de leçons et sources
           glossaire.js      mots du mémo
         ecrans/             un fichier par écran

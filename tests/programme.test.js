@@ -19,7 +19,8 @@ const noms = code => [
 
 for (const { lecon: l, theme } of LECONS) {
   if (!l.o?.length || l.o.some(([nom, texte]) => !nom || !texte)) { erreurs.push(`${l.id} : boîte à outils absente ou incomplète`); continue; }
-  const cours = [...l.c, l.x, l.r, ...l.o.flat()].filter(Boolean).join('\n');
+  if (l.k?.length !== 4 || l.q.length < 4) erreurs.push(`${l.id} : cours enrichi ou question d'application absente`);
+  const cours = [...l.c, l.x, l.r, ...l.o.flat(), ...(l.k || [])].filter(Boolean).join('\n');
   const d = l.d, trous = d.k === 'trous' ? [...d.texte.matchAll(TROU)].map(m => m[1]) : [];
   const donne = [d.e, d.start, d.setup, d.texte?.replace(TROU, ' '), ...(d.tests || []).flat().map(x => typeof x === 'string' ? x : JSON.stringify(x))].filter(Boolean).join('\n');
   const connus = new Set([...mots(cours), ...mots(donne), ...noms(d.sol || '')].flatMap(m => [m, m.replace(/^[$@#]/, '')]));
