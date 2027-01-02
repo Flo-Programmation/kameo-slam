@@ -5,6 +5,7 @@ import { son } from '../noyau/sons.js';
 import { bulleKameo } from './cadre.js';
 import { colorer } from './couleurs-code.js';
 import { ICONES } from './icones.js';
+import { marquer } from './motscles.js';
 
 const COMMENT = {
   sql: ['Regarde les tables, puis ce que tu dois obtenir.', 'Écris ta requête, puis touche Exécuter.', 'Compare ton résultat et corrige.'],
@@ -34,7 +35,7 @@ const outilsPlies = (liste, prose) => `<div class="plies${prose ? ' prose' : ''}
 const GRAND = matchMedia('(min-width: 1000px)');
 // Le cours de la leçon, ouvert ou fermé selon le dernier choix du joueur.
 export const rappel = (theme, lecon) => `<details class="rappel" id="rappel" style="--c:${theme.couleur}" ${etat.rappelOuvert ?? GRAND.matches ? 'open' : ''}><summary>${ICONES.cahier}<span class="grow">Rappel du cours</span></summary>
-  <h3>${esc(lecon.t)}</h3><ul>${lecon.c.map(p => `<li>${esc(p)}</li>`).join('')}</ul><b>Exemple</b>${pre(lecon.x, theme.texte)}<b>Boîte à outils</b> <small>Touche un nom pour le revoir.</small>${outilsPlies(lecon.o, theme.texte)}<p><b>Réflexe de pro :</b> ${esc(lecon.r)}</p></details>`;
+  <h3>${esc(lecon.t)}</h3>${lecon.k ? `<p class="retenu">${marquer(lecon.k[0], theme, lecon)}</p>` : ''}<ul>${lecon.c.map(p => `<li>${marquer(p, theme, lecon)}</li>`).join('')}</ul><b>Exemple</b>${pre(lecon.x, theme.texte)}<b>Boîte à outils</b> <small>Touche un nom pour le revoir.</small>${outilsPlies(lecon.o, theme.texte)}<p><b>Réflexe de pro :</b> ${esc(lecon.r)}</p></details>`;
 
 export function brancherRappel() {
   $('#rappel summary').onclick = () => { etat.rappelOuvert = !$('#rappel').open; sauver(); son('page'); };

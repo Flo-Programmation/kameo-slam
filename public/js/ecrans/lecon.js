@@ -6,6 +6,7 @@ import { aller } from '../noyau/routeur.js';
 import { ICONES } from '../composants/icones.js';
 import { bulleKameo, cadre, volets } from '../composants/cadre.js';
 import { outils } from '../composants/aide.js';
+import { marquer, pastilles } from '../composants/motscles.js';
 import { colorer } from '../composants/couleurs-code.js';
 import { SOURCES } from '../donnees/outils.js';
 import { defi } from '../defis/index.js';
@@ -27,22 +28,29 @@ export function lecon(theme, l) {
 
 const PAR_BLOC = 3, GRAND = matchMedia('(min-width: 1000px)');
 
-// Le cours se dévoile bloc par bloc : idées, exemple, boîte à outils, réflexe.
+// Le cours se dévoile bloc par bloc : définition, idées, explication, exemple, boîte à outils, réflexe.
 function cours(theme, l) {
   const [nom, url] = SOURCES[l.s || SOURCE_THEME[theme.id]];
   const boites = [];
   for (let i = 0; i < l.o.length; i += PAR_BLOC) boites.push(l.o.slice(i, i + PAR_BLOC));
-  const idees = l.c.map((p, i) => `<div class="bloc idee"><span class="numero" style="background:${theme.couleur}">${i + 1}</span><p>${esc(p)}</p></div>`);
+  const m = p => marquer(p, theme, l), [def, pourquoi, reel, piege] = l.k || [];
+  const idees = [
+    def && `<div class="bloc retenir" style="--c:${theme.couleur}"><h2>${ICONES.signet}À retenir</h2><p>${m(def)}</p></div>`,
+    ...l.c.map((p, i) => `<div class="bloc idee" style="--c:${theme.couleur}"><span class="numero">${i + 1}</span><p>${m(p)}</p></div>`),
+    pourquoi && `<div class="bloc notion" style="--c:${theme.couleur}"><h2>${ICONES.ampoule}Comprendre</h2><p>${m(pourquoi)}</p></div>`,
+  ].filter(Boolean);
   const exemples = [
-    `<div class="bloc"><pre class="exemple${theme.texte ? ' prose' : ''}" style="--c:${theme.couleur}">${colorer(l.x, theme.texte)}</pre></div>`,
+    reel && `<div class="bloc notion reel"><h2>${ICONES.valise}En vrai</h2><p>${m(reel)}</p></div>`,
+    `<div class="bloc"><h2 class="petit">Exemple</h2><pre class="exemple${theme.texte ? ' prose' : ''}" style="--c:${theme.couleur}">${colorer(l.x, theme.texte)}</pre></div>`,
     ...boites.map((b, i) => `<div class="bloc boite-outils" style="--c:${theme.couleur}"><h2>Boîte à outils${boites.length > 1 ? ` ${i + 1} / ${boites.length}` : ''}</h2>${i ? '' : '<p class="note">Tout ce qui sert au quiz et au défi est ici.</p>'}${outils(b, theme.texte)}</div>`),
-  ];
-  const reflexe = `<div class="bloc reflexe">${bulleKameo(theme.id, `<b>Réflexe de pro :</b> ${esc(l.r)}`, 'lit')}<a class="source" href="${url}" target="_blank" rel="noopener">${ICONES.lien} ${esc(nom)}</a></div>`;
+    piege && `<div class="bloc notion piege"><h2>${ICONES.alerte}Le piège</h2><p>${m(piege)}</p></div>`,
+  ].filter(Boolean);
+  const reflexe = `<div class="bloc reflexe">${bulleKameo(theme.id, `<b>Réflexe de pro :</b> ${m(l.r)}`, 'lit')}<div class="mots-lecon" style="--c:${theme.couleur}"><h2 class="petit">Les mots de la leçon</h2><div>${pastilles(theme, l)}</div></div><a class="source" href="${url}" target="_blank" rel="noopener">${ICONES.lien} ${esc(nom)}</a></div>`;
   peindre(cadre({ avance: 4, corps: volets(`<small class="surtitre" style="color:${theme.couleur}">Cours rapide</small><h1>${esc(l.t)}</h1>${idees.join('')}${reflexe}`, exemples.join(''), 'etude'), pied: '<button class="btn" id="go">Continuer</button>' }));
   clic('#quit', quitter);
   // Le réflexe arrive en dernier. Sur ordinateur, les idées et l'exemple sont là dès le départ.
   const tous = [...$$('.bloc:not(.reflexe)', app), $('.reflexe')];
-  let vus = GRAND.matches ? l.c.length + 1 : 1;
+  let vus = GRAND.matches ? idees.length + 1 : 1;
   tous.slice(vus).forEach(b => { b.hidden = true; });
   clic('#go', () => {
     if (vus === tous.length) { son('passe'); avancer(l, 1); return lancerQuiz(theme, l); }

@@ -12,6 +12,11 @@ export const ICONES = {
   ordre: svg('<path d="M10 6h11M10 12h11M10 18h11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="4.500" cy="6" r="2" fill="currentColor"/><circle cx="4.500" cy="12" r="2" fill="currentColor"/><circle cx="4.500" cy="18" r="2" fill="currentColor"/>'),
   paires: svg('<path d="M10 14a4.500 4.500 0 0 0 6.400 0l3.200-3.200a4.500 4.500 0 0 0-6.400-6.400L12 5.600M14 10a4.500 4.500 0 0 0-6.400 0l-3.200 3.200a4.500 4.500 0 0 0 6.400 6.400l1.200-1.200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'),
   trous: svg('<path fill="currentColor" d="M9 3.500h-4A2.500 2.500 0 0 0 2.500 6v4h1.200a2.300 2.300 0 0 1 0 4.600H2.500V18A2.500 2.500 0 0 0 5 20.500h4v-1.200a2.300 2.300 0 0 1 4.600 0v1.200H17a2.500 2.500 0 0 0 2.500-2.500v-3.400h.6a2.300 2.300 0 0 0 0-4.600h-.6V6A2.500 2.500 0 0 0 17 3.500h-3.400v.6a2.300 2.300 0 0 1-4.600 0z"/>'),
+  // blocs du cours
+  signet: svg('<path fill="currentColor" d="M7 2h10a2.500 2.500 0 0 1 2.500 2.500V22L12 17l-7.500 5V4.500A2.500 2.500 0 0 1 7 2z"/>'),
+  ampoule: svg('<path fill="#FFC857" stroke="#D19A2E" stroke-width="1.400" d="M12 2a7 7 0 0 1 4 12.700c-.7.600-1 1.300-1 2.300H9c0-1-.3-1.700-1-2.300A7 7 0 0 1 12 2z"/><path d="M9.500 20h5M10.500 22.500h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
+  valise: svg('<path d="M9 7V5a1.500 1.500 0 0 1 1.500-1.500h3A1.500 1.500 0 0 1 15 5v2" fill="none" stroke="currentColor" stroke-width="2.400"/><rect x="2.500" y="7" width="19" height="14" rx="3.500" fill="currentColor"/><path d="M2.500 13h19" stroke="#fff" stroke-width="1.800"/>'),
+  alerte: svg('<path fill="currentColor" d="M10 3.300a2.300 2.300 0 0 1 4 0l8 14.200a2.300 2.300 0 0 1-2 3.500H4a2.300 2.300 0 0 1-2-3.500z"/><path d="M12 8.500v5M12 17v.1" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/>'),
   // interface
   fleche: svg(trait('M12 19V6M6 11l6-6 6 6')),
   lien: svg(trait('M14 4h6v6M20 4l-9 9M18 14v5H5V6h5')),
