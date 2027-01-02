@@ -1,11 +1,11 @@
-// Mémo : le glossaire, à lire ou à réviser en cartes qui se retournent.
+// Mémo : tous les mots des leçons, à lire ou à réviser en cartes qui se retournent.
 import { $, $$, app, clic, esc, melange, peindre } from '../noyau/dom.js';
 import { compter, sauver } from '../noyau/etat.js';
 import { bilan } from '../noyau/quetes.js';
 import { son } from '../noyau/sons.js';
 import { aller } from '../noyau/routeur.js';
 import { THEMES } from '../donnees/index.js';
-import { GLOSSAIRE } from '../donnees/glossaire.js';
+import { MOTS } from '../donnees/mots.js';
 import { ICONES } from '../composants/icones.js';
 import { brancherBarres, pagePrincipale } from '../composants/barres.js';
 
@@ -14,14 +14,14 @@ const couleur = id => THEMES.find(t => t.id === id).couleur;
 let filtre = '', recherche = '';
 
 export function memo() {
-  peindre(pagePrincipale('memo', `<h1>Mémo</h1><label class="recherche"><span class="invisible">Chercher un mot</span><input id="cherche" type="search" placeholder="Chercher parmi ${GLOSSAIRE.length} mots" value="${esc(recherche)}"></label>
+  peindre(pagePrincipale('memo', `<h1>Mémo</h1><label class="recherche"><span class="invisible">Chercher un mot</span><input id="cherche" type="search" placeholder="Chercher parmi ${MOTS.length} mots" value="${esc(recherche)}"></label>
     <div class="puces"><button data-f="" aria-pressed="${!filtre}">Tout</button>${THEMES.map(t => `<button data-f="${t.id}" aria-pressed="${filtre === t.id}" style="--c:${t.couleur}">${t.code}</button>`).join('')}</div>
     <button class="btn" id="cartes">Réviser en cartes</button><dl class="mots" id="mots"></dl>`));
   brancherBarres();
-  const choisis = () => GLOSSAIRE.filter(([mot, sens, t]) => (!filtre || t === filtre) && sansAccent(`${mot} ${sens}`).includes(sansAccent(recherche)));
+  const choisis = () => MOTS.filter(([mot, sens, t]) => (!filtre || t === filtre) && sansAccent(`${mot} ${sens}`).includes(sansAccent(recherche)));
   const lister = () => {
     const l = choisis();
-    $('#mots').innerHTML = l.map(([mot, sens, t]) => `<div style="--c:${couleur(t)}"><dt>${esc(mot)}</dt><dd>${esc(sens)}</dd></div>`).join('') || '<p class="note">Aucun mot trouvé. Essaie une autre orthographe.</p>';
+    $('#mots').innerHTML = l.map(([mot, sens, t, titre]) => `<div style="--c:${couleur(t)}"><dt>${esc(mot)}</dt><dd>${esc(sens)}${titre ? `<small>${esc(titre)}</small>` : ''}</dd></div>`).join('') || '<p class="note">Aucun mot trouvé. Essaie une autre orthographe.</p>';
     $('#cartes').disabled = !l.length;
   };
   lister();

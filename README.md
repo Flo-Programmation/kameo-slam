@@ -12,7 +12,7 @@ Appli en ligne : https://kameo-slam.vercel.app/
 
 ## Contenu
 
-244 leçons, 9 thèmes, 45 unités, 130 mots de glossaire. Chaque leçon : cours, quiz, défi, source officielle.
+244 leçons, 9 thèmes, 45 unités, 1 070 mots de glossaire. Chaque leçon : cours, quiz, défi, source officielle.
 
 Modes : révision espacée, sprint de 60 secondes, examen blanc sur 20, bac à sable SQL et JavaScript, cartes mémo, quêtes et trophées.
 

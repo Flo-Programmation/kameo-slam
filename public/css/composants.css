@@ -96,7 +96,7 @@ button:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3
 .puces { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; margin-inline: -2px; } .puces button { flex: none; min-height: 44px; padding: 4px 14px; font-size: 14px; }
 .puces [aria-pressed=true] { background: var(--c, var(--main)); border-color: var(--c, var(--main)); color: #fff; }
 .mots { display: flex; flex-direction: column; } .mots div { padding: 12px 0 12px 16px; border-bottom: 2px solid var(--line); position: relative; } .mots div::before { content: ""; position: absolute; left: 0; top: 20px; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
-.mots dt { font-weight: 900; } .mots dd { color: var(--soft); }
+.mots dt { font-weight: 900; } .mots dd { color: var(--soft); font-weight: 500; line-height: 1.55; } .mots dd small { display: block; font-weight: 800; margin-top: 2px; } .mots > div { content-visibility: auto; contain-intrinsic-size: auto 84px; }
 
 /* profil */
 .bilan { display: flex; flex-direction: column; gap: 10px; } .bilan > div > span { font-size: 15px; }

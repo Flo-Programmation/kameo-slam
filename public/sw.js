@@ -1,6 +1,6 @@
 // Hors ligne : réseau d'abord, copie locale en secours.
 // Change VERSION quand la liste des fichiers change.
-const VERSION = 'kameo-v15';
+const VERSION = 'kameo-v17';
 const FICHIERS = [
   './',
   'css/base.css',
@@ -72,6 +72,7 @@ const FICHIERS = [
   'js/donnees/index.js',
   'js/donnees/java.js',
   'js/donnees/kotlin.js',
+  'js/donnees/mots.js',
   'js/donnees/outils.js',
   'js/donnees/php.js',
   'js/donnees/sql.js',

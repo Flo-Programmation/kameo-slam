@@ -25,7 +25,7 @@ export function quiz({ liste, debut, fin, apres, quitter, revision = false }) {
     peindre(cadre({
       avance: debut + justes / total * (fin - debut),
       info: combo >= 2 ? `<span class="combo">${combo} de suite</span>` : '',
-      corps: `<h1>${bons.length > 1 ? 'Choisis les bonnes réponses' : 'Choisis la ou les bonnes réponses'}</h1>${bulleKameo(item.skin, esc(question), poses[vues++ % poses.length])}
+      corps: `<h1>${item.titre ? item.titre : bons.length > 1 ? 'Choisis les bonnes réponses' : 'Choisis la ou les bonnes réponses'}</h1>${bulleKameo(item.skin, esc(question), poses[vues++ % poses.length])}
         <div class="options cascade">${options.map((o, i) => `<button class="opt" data-i="${i}" aria-pressed="false" style="--i:${i}">${esc(o.texte)}</button>`).join('')}</div>`,
       pied: '<button class="btn" id="check" disabled>Vérifier</button>',
     }));
